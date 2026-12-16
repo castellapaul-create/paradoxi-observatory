@@ -1,42 +1,90 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { PdxStyles } from "@/components/PdxStyles";
 import { useReveal } from "@/hooks/use-reveal";
-import paradoxiLogoLight from "@/assets/paradoxi-logo-light.png";
-import heroGlass from "@/assets/hero-glass-figure.jpg";
-import sectionRapport from "@/assets/section-rapport.png";
-import sectionTrades from "@/assets/section-trades.png";
-import tradeEurnzd from "@/assets/trade-eurnzd-clean.png";
-import tradeNzdjpy from "@/assets/trade-nzdjpy-clean.png";
-import tradeUsdcad from "@/assets/trade-usdcad-clean.png";
-import portraitFounder from "@/assets/portrait-linkedin.jpg";
-import mobileMockup from "@/assets/mobile-mockup.jpg";
-import appIcon from "@/assets/app-icon-web.jpg";
-import appNotification from "@/assets/app-notification.jpg";
+import logoWhite from "@/assets/site/logo-white.png";
+import heroProfil from "@/assets/site/hero-profil.jpg";
+import imgOrigami from "@/assets/site/origami.jpg";
+import imgGyroscope from "@/assets/site/gyroscope.jpg";
+import imgPlanete from "@/assets/site/planete.jpg";
+import imgAnneaux from "@/assets/site/anneaux.jpg";
+import imgAtlas from "@/assets/site/atlas.jpg";
+import imgProfilOmbre from "@/assets/site/profil-ombre.jpg";
+import imgFente from "@/assets/site/fente.jpg";
+import imgEclipse from "@/assets/site/eclipse.jpg";
+import imgCouronne from "@/assets/site/couronne.jpg";
+import imgConstruction from "@/assets/site/logo-construction.jpg";
+import portraitPaul from "@/assets/site/portrait-paul.jpg";
+import carnet001 from "@/assets/site/carnet-001.jpg";
+import carnet002 from "@/assets/site/carnet-002.jpg";
+import carnet003 from "@/assets/site/carnet-003.jpg";
+import carnet004 from "@/assets/site/carnet-004.jpg";
+import carnet005 from "@/assets/site/carnet-005.jpg";
+import carnet006 from "@/assets/site/carnet-006.jpg";
 
-import logoTradingView from "@/assets/logos/tradingview.png";
-import logoForexFactory from "@/assets/logos/forexfactory.png";
-import logoCme from "@/assets/logos/cme.png";
-import logoInvesting from "@/assets/logos/investing.png";
-import logoTradingEconomics from "@/assets/logos/tradingeconomics.png";
-import logoCnn from "@/assets/logos/cnn.png";
-import logoPolymarket from "@/assets/logos/polymarket.png";
-import { PROOF } from "@/config/proof";
+const LINKEDIN = "https://www.linkedin.com/in/paul-c-977b70153/";
+const INSTAGRAM = "https://www.instagram.com/paradoxi.observatory/";
+
+const PUBLICATIONS = [
+  {
+    num: "01",
+    img: imgOrigami,
+    alt: "Avion en papier en points lumineux",
+    title: "Prises de position",
+    text: "Chaque entrée est partagée au moment où elle est prise, avec son stop et son objectif. Pas après coup, pas seulement quand elle gagne.",
+  },
+  {
+    num: "02",
+    img: imgGyroscope,
+    alt: "Gyroscope ancien en points lumineux",
+    title: "Recaps codés",
+    text: "Chaque trade clôturé reçoit un code et un résultat en % du compte. Les gains comme les sorties à zéro, dans le même format.",
+  },
+  {
+    num: "03",
+    img: imgPlanete,
+    alt: "Planète en croissant entourée d'un anneau",
+    title: "Carnets de l'Observatoire",
+    text: "Une série numérotée sur ce qui ne se voit pas sur un graphique : l'attente, le risque, la précision, la décision.",
+  },
+];
+
+const PRINCIPES = [
+  { title: "Risque fixe", text: "1 % du compte par trade. Jamais plus, quelle que soit la conviction." },
+  { title: "Le plan avant l'entrée", text: "Stop et objectif sont posés avant d'entrer. Le trade se juge sur le respect du plan, pas sur son résultat." },
+  { title: "Transparence totale", text: "Les pertes sont publiées comme les gains. Un résultat sans ses pertes ne dit rien." },
+  { title: "Peu de trades, tous choisis", text: "Une semaine sans entrée n'est pas une semaine perdue. Rester à l'écart, c'est déjà prendre position." },
+];
+
+const CARNETS = [
+  { img: carnet001, label: "001 · L'OBSERVATION", alt: "Carnet 001, mains réglant une lunette ancienne" },
+  { img: carnet002, label: "002 · LE JOURNAL", alt: "Carnet 002, main écrivant dans un carnet en cuir" },
+  { img: carnet003, label: "003 · LA PATIENCE", alt: "Carnet 003, main tenant un sablier ancien" },
+  { img: carnet004, label: "004 · LE RISQUE", alt: "Carnet 004, mains posant un poids sur une balance" },
+  { img: carnet005, label: "005 · LA PRÉCISION", alt: "Carnet 005, mains d'horloger sur un mouvement de montre" },
+  { img: carnet006, label: "006 · LA CARTE", alt: "Carnet 006, carte céleste et boussole" },
+];
+
+const FAQ = [
+  { q: "Qu'est-ce que PARADOXI Observatory ?", a: "Un observatoire indépendant où un trader Forex en swing publie ses positions, ses résultats et ses réflexions, en toute transparence." },
+  { q: "Pourquoi les inscriptions sont-elles fermées ?", a: "L'Observatoire ne propose pas d'accès payant pour le moment. Les prochaines ouvertures seront annoncées sur LinkedIn." },
+  { q: "La stratégie est-elle partagée ?", a: "Non. Les positions et les résultats sont publics, la méthode reste privée." },
+  { q: "Où suivre les publications ?", a: "Sur LinkedIn pour les positions et les recaps, et sur Instagram pour les Carnets de l'Observatoire." },
+  { q: "Est-ce un conseil en investissement ?", a: "Non. Tout le contenu est éducatif et informatif. Le trading comporte un risque élevé de perte en capital." },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PARADOXI Observatory — La lettre macro FX hebdomadaire" },
+      { title: "PARADOXI Observatory — La structure d'abord" },
       {
         name: "description",
         content:
-          "Chaque dimanche, une analyse macroéconomique complète et les biais directionnels des principales devises — construits avec la rigueur d'un desk institutionnel.",
+          "Un observatoire indépendant de swing trading sur le Forex. Chaque position est documentée en public, avec un risque fixe et des résultats publiés en %, pertes comprises.",
       },
-      { property: "og:title", content: "PARADOXI Observatory" },
+      { property: "og:title", content: "PARADOXI Observatory — La structure d'abord" },
       {
         property: "og:description",
-        content: "La synthèse macro FX hebdomadaire — fondamentaux, taux et régimes de marché.",
+        content: "Swing trading sur le Forex, documenté en public. Risque fixe, résultats en %, pertes comprises.",
       },
       { property: "og:type", content: "website" },
       {
@@ -57,265 +105,98 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Saira:wght@400;500&display=swap",
       },
     ],
   }),
   component: Index,
 });
 
-const LOGOS = [
-  { src: logoTradingView, alt: "TradingView" },
-  { src: logoForexFactory, alt: "Forex Factory" },
-  { src: logoCme, alt: "CME Group" },
-  { src: logoInvesting, alt: "Investing.com" },
-  { src: logoTradingEconomics, alt: "Trading Economics" },
-  { src: logoCnn, alt: "CNN" },
-  { src: logoPolymarket, alt: "Polymarket" },
-];
-
-const STEPS = [
-  { num: "01", tag: "COT", title: "COT Report", desc: "Positionnement des grands spéculateurs sur les futures — identifier qui porte le marché." },
-  { num: "02", tag: "Macro", title: "Macro Framework", desc: "Cycles économiques, inflation, emploi, croissance — l'environnement fondamental de chaque devise." },
-  { num: "03", tag: "Banques centrales", title: "Central Bank Watch", desc: "Anticipations de taux et calendrier décisionnel des grandes banques centrales." },
-  { num: "04", tag: "Synthèse", title: "Weekly Bias", desc: "La convergence des trois signaux, hiérarchisée et publiée chaque dimanche." },
-];
-
-const FEATURES = [
-  { title: "Rapport Hebdomadaire", desc: "Macro Framework complet, livré chaque dimanche en PDF dans votre boîte mail.", icon: <path d="M3 4h18v16H3zM3 9h18M8 4v5" /> },
-  { title: "FX Scorecard", desc: "Force relative des devises en un coup d'œil.", icon: <path d="M3 20V10M10 20V4M17 20v-7" /> },
-  { title: "Central Bank Watch", desc: "Positionnement et anticipations des banques centrales.", icon: <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" /> },
-  { title: "Weekly Bias", desc: "Biais directionnel par devise, contextualisé par le PCI.", icon: <path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8l2 2M18 6l-2 2M8 16l-2 2" /> },
-  { title: "Watchlist Forex", desc: "Les paires sous surveillance, thèse directionnelle et niveaux structurants.", icon: <path d="M9 18l3-3 3 3M12 15V4M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" /> },
-  { title: "Décisions de Trades", desc: "Analyse des setups fondamentaux en cours, documentée.", icon: <path d="M3 17l6-6 4 4 8-8M21 7v6h-6" /> },
-];
-
-const TRADES = [
-  { symbol: "EUR/NZD", direction: "long" as const, image: tradeEurnzd, result: "PCI Convergent", desc: "COT institutionnel EUR haussier + divergence macro NZD. Biais validé par la CB Watch." },
-  { symbol: "NZD/JPY", direction: "short" as const, image: tradeNzdjpy, result: "Convergence ×3", desc: "Positionnement COT JPY haussier + macro NZD affaiblie + confirmation banque centrale." },
-  { symbol: "USD/CAD", direction: "long" as const, image: tradeUsdcad, result: "PCI Haussier", desc: "Biais USD soutenu par la Fed + fragilité macro CAD. Convergence positionnement institutionnel." },
-];
-
-const QUALIFY_ITEMS = [
-  "Vous voulez savoir pourquoi une position se prend, pas juste quoi trader.",
-  "Vous avez déjà testé les signaux ou le copy trading — et ça vous a laissé sur votre faim.",
-  "Vous savez qu'un vrai travail macro hebdomadaire prend des heures — et vous préférez le lire que le refaire chaque dimanche.",
-  "Vous construisez une compétence qui doit tenir sur plusieurs années, pas un résultat sur trois semaines.",
-  "Vous prenez le trading au sérieux, même si personne autour de vous ne le prend au sérieux.",
-];
-
-const PLAN_CHECKLIST = [
-  "Rapport Macro Hebdomadaire",
-  "FX Scorecard",
-  "Central Bank Watch",
-  "Weekly Bias",
-];
-
-const TESTIMONIALS = [
-  { quote: "Depuis que je lis PARADOXI, j'aborde chaque semaine avec une vision structurée que je n'avais pas avant. Ce n'est pas un rapport — c'est un cadre de pensée.", name: "Julien M.", role: "Trader indépendant FX", initials: "JM" },
-  { quote: "La rigueur est institutionnelle, le ton est humain. C'est exactement le niveau que j'attendais depuis des années.", name: "Sarah L.", role: "Gérante de portefeuille", initials: "SL" },
-  { quote: "Pour la première fois, je comprends pourquoi les marchés bougent. Pas par chance. Par méthode.", name: "Antoine R.", role: "Analyste macro", initials: "AR" },
-  { quote: "J'ai arrêté trois abonnements pour ne garder que PARADOXI. La différence, c'est la profondeur analytique.", name: "Mehdi B.", role: "Trader prop firm", initials: "MB" },
-  { quote: "Ce que j'apprécie, c'est que personne ne me dit quoi faire. On me donne les éléments pour décider moi-même.", name: "Claire D.", role: "Day trader", initials: "CD" },
-  { quote: "PARADOXI m'a aidé à construire un regard sur les marchés. Pas un système — un regard.", name: "Thomas V.", role: "Investisseur particulier", initials: "TV" },
-];
-
-const FAQ = [
-  { q: "Qu'est-ce que PARADOXI Observatory exactement ?", a: "Un observatoire de recherche financière indépendant. Chaque semaine, je produis une analyse macro approfondie des marchés des changes — pas des signaux à copier, une compréhension à construire." },
-  { q: "Combien coûte l'accès ?", a: "69,99 €/mois, sans engagement. Un tarif préférentiel de 49,99 €/mois est réservé aux membres déjà inscrits avant l'ouverture." },
-  { q: "Est-ce un conseil en investissement ?", a: "Non. Contenu strictement éducatif et informatif, qui ne constitue en aucun cas une recommandation personnalisée. Vous restez seul décideur de vos choix." },
-  { q: "Est-ce que je vais recevoir des signaux à suivre ?", a: "Non. Vous recevez le raisonnement complet — positionnement institutionnel, contexte macro, anticipations de banques centrales — jamais une simple instruction d'achat ou de vente à copier aveuglément." },
-  { q: "Puis-je résilier à tout moment ?", a: "Oui. L'abonnement est mensuel et sans engagement : vous pouvez résilier quand vous le souhaitez, sans justification ni frais." },
-  { q: "Le rapport convient-il si je débute encore en trading ?", a: "Il est pensé pour des traders qui ont déjà une pratique et cherchent à structurer leur analyse fondamentale. Si vous débutez tout juste, le rapport reste lisible, mais vous en tirerez le plus de valeur une fois les bases du trading acquises." },
-];
-
-// ─── Page ────────────────────────────────────────────────────────────────────
-
 function Index() {
-  const [appModalOpen, setAppModalOpen] = useState(false);
   useReveal();
-
-  useEffect(() => {
-    document.body.style.overflow = appModalOpen ? "hidden" : "";
-    if (!appModalOpen) return;
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setAppModalOpen(false);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [appModalOpen]);
-
   return (
-    <div className="pdx2">
-      <PdxStyles />
-      <Nav onOpenApp={() => setAppModalOpen(true)} />
+    <div className="pdo">
+      <PdoStyles />
+      <Nav />
       <Hero />
-      <TrustBar />
-      <LogoMarquee />
-      <RapportShowcase />
-      <Methode />
-      <FeaturesGrid />
-      <TradesShowcase />
-      <Founder />
-      <Testimonials />
-      <Qualify />
-      <Pricing />
+      <Marquee />
+      <Publications />
+      <Band img={imgAnneaux} label="CARNET 001 · L'OBSERVATION" quote="Rester à l'écart, c'est déjà prendre position." />
+      <Principes />
+      <Carnets />
+      <Rejoindre />
+      <Band img={imgAtlas} label="PRINCIPE · TRANSPARENCE" quote="Un résultat sans ses pertes ne dit rien." />
+      <Fondateur />
       <Faq />
+      <FinalCta />
       <Footer />
-      {appModalOpen && <AppModal onClose={() => setAppModalOpen(false)} />}
     </div>
   );
 }
 
-// ─── Nav ─────────────────────────────────────────────────────────────────────
-
-function Nav({ onOpenApp }: { onOpenApp: () => void }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const close = () => setMenuOpen(false);
-
+function Nav() {
   return (
     <header className="nav">
       <div className="nav-inner">
-        <img className="logo" src={paradoxiLogoLight} alt="PARADOXI Observatory" />
-        <nav className="nav-links">
-          <a href="#rapport">Rapport</a>
-          <a href="#methode">Méthode</a>
-          <a href="#pricing">Tarifs</a>
-          <button type="button" className="nav-app-link" onClick={onOpenApp}>
-            App <span className="nav-app-badge">Bientôt</span>
-          </button>
+        <a href="#top" aria-label="PARADOXI Observatory, accueil">
+          <img className="logo" src={logoWhite} alt="PARADOXI Observatory" />
+        </a>
+        <nav className="nav-links" aria-label="Navigation principale">
+          <a href="#observatoire">L'Observatoire</a>
+          <a href="#publications">Publications</a>
+          <a href="#carnets">Carnets</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <button
-          type="button"
-          className="nav-burger"
-          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          {menuOpen ? (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
-          ) : (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-          )}
-        </button>
-        <a href="#pricing" className="nav-cta">S'abonner</a>
-        {menuOpen && (
-          <div className="mobile-menu">
-            <a href="#rapport" onClick={close}>Rapport</a>
-            <a href="#methode" onClick={close}>Méthode</a>
-            <a href="#pricing" onClick={close}>Tarifs</a>
-            <button
-              type="button"
-              className="nav-app-link"
-              onClick={() => {
-                close();
-                onOpenApp();
-              }}
-            >
-              App <span className="nav-app-badge">Bientôt</span>
-            </button>
-            <a href="#faq" onClick={close}>FAQ</a>
-            <a href="#pricing" className="btn-primary" onClick={close}>S'abonner</a>
-          </div>
-        )}
+        <div className="nav-actions">
+          <span className="pill-closed">Inscriptions fermées</span>
+          <a className="btn-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
+        </div>
       </div>
     </header>
   );
 }
 
-// ─── Hero ────────────────────────────────────────────────────────────────────
-
 function Hero() {
   return (
-    <section className="hero">
-      <div className="wrap hero-grid">
-        <h1>
-          <span className="hero-lead">
-            <span className="hero-lead-line">Vous</span>{" "}
-            <span className="hero-lead-line">analysez</span>{" "}
-            <span className="hero-lead-line">les marchés</span>{" "}
-          </span>
-          <span className="hero-main">avec les outils du retail. Les desks institutionnels lisent <em>autre chose.</em></span>
-        </h1>
-        <div className="hero-visual">
-          <img src={heroGlass} alt="Figure abstraite en verre — représentation de l'analyse des données de marché" />
+    <section id="top" className="hero grid-bg">
+      <img className="hero-img" src={heroProfil} alt="" aria-hidden="true" />
+      <div className="wrap hero-copy">
+        <span className="badge in">PARADOXI Observatory</span>
+        <h1 className="in d1">La structure d'abord.</h1>
+        <p className="lede in d2">
+          Un observatoire indépendant de swing trading sur le Forex. Chaque position est documentée en public, avec un risque fixe par trade et des résultats publiés en %, pertes comprises.
+        </p>
+        <div className="actions in d3">
+          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre les publications ↗</a>
+          <a className="btn-ghost lg" href="#publications">Ce que l'Observatoire publie</a>
         </div>
-        <p className="lede">Chaque dimanche, une analyse macroéconomique complète et les biais directionnels des principales devises — construits avec la même rigueur qu'un desk institutionnel.</p>
-        <div className="hero-actions">
-          <a href="#pricing" className="btn-primary">Voir les tarifs →</a>
-          <a href="#methode" className="btn-ghost">Comment ça marche</a>
-        </div>
-        <div className="hero-meta">
-          <span>{PROOF.cadence}</span>
-          <span className="dot">·</span>
-          <span>{PROOF.readership}</span>
-        </div>
+        <span className="meta in d4">Inscriptions fermées · Swing · Structure · Discipline</span>
       </div>
-    </section>
-  );
-}
-
-// ─── Trust bar ───────────────────────────────────────────────────────────────
-
-const TRUST_ITEMS = (
-  <>
-    <div className="trust-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></svg>
-      <span><strong>100% éducatif</strong> — jamais un conseil en investissement</span>
-    </div>
-    <div className="trust-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 6v6l4 2" /><circle cx="12" cy="12" r="9" /></svg>
-      <span><strong>Chaque dimanche</strong> — sans exception</span>
-    </div>
-    <div className="trust-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
-      <span><strong>Sans engagement</strong> — résiliable en un clic</span>
-    </div>
-  </>
-);
-
-function TrustBar() {
-  return (
-    <div className="trust-bar">
-      <div className="trust-viewport">
-        <div className="trust-track">
-          <div className="trust-set">{TRUST_ITEMS}</div>
-          <div className="trust-set" aria-hidden="true">{TRUST_ITEMS}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Logo marquee ────────────────────────────────────────────────────────────
-
-function LogoMarquee() {
-  const items = [...LOGOS, ...LOGOS];
-  return (
-    <div className="marquee-section">
       <div className="wrap">
-        <p className="marquee-label">Sources &amp; données utilisées dans la recherche</p>
-        <div className="marquee-viewport">
-          <div className="marquee-logos">
-            {items.map((logo, i) => (
-              <img key={i} src={logo.src} alt={logo.alt} />
-            ))}
+        <div className="board in d5">
+          <div className="board-card">
+            <span className="k">Dernier recap</span>
+            <span className="code">PO_SW-01 · GBPCAD</span>
+            <span className="big">+2,73 %</span>
+            <span className="muted">Long · tenu 29 h · 1 % risqué</span>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Showcases ───────────────────────────────────────────────────────────────
-
-function RapportShowcase() {
-  return (
-    <section className="showcase" id="rapport">
-      <div className="wrap">
-        <div className="showcase-frame">
-          <div className="showcase-card">
-            <img src={sectionRapport} alt="Rapport Fondamental Hebdomadaire PARADOXI Observatory" />
+          <div className="board-card">
+            <span className="k">Positions publiées · décembre</span>
+            <div className="row"><span>GBPCAD</span><span>+2,73 %</span></div>
+            <div className="row"><span>EURCHF</span><span className="muted">−0,06 %</span></div>
+            <div className="row"><span>CADJPY</span><span className="faint">ouverte</span></div>
+            <div className="row"><span>AUDNZD</span><span className="faint">ouverte</span></div>
+          </div>
+          <div className="board-card photo">
+            <img src={carnet001} alt="Carnet de l'Observatoire 001, mains réglant une lunette ancienne" />
+            <span className="code over">CARNET 001 · L'OBSERVATION</span>
+          </div>
+          <div className="board-card">
+            <span className="k">Cadre</span>
+            <div className="row"><span className="muted">Risque par trade</span><span>1 %</span></div>
+            <div className="row"><span className="muted">Résultats</span><span>en %</span></div>
+            <div className="row"><span className="muted">Pertes</span><span>publiées</span></div>
+            <div className="row"><span className="muted">Signaux à copier</span><span>aucun</span></div>
           </div>
         </div>
       </div>
@@ -323,29 +204,71 @@ function RapportShowcase() {
   );
 }
 
-function TradesShowcase() {
+function Marquee() {
   return (
-    <section className="showcase">
-      <div className="wrap">
-        <div className="showcase-frame">
-          <div className="showcase-card">
-            <img src={sectionTrades} alt="Mes Recherches et Décisions de Trades PARADOXI Observatory" />
-          </div>
+    <section className="marquee">
+      <div className="marquee-row">
+        <span>Prises de position en direct</span>
+        <span>Recaps codés</span>
+        <span>Résultats en %</span>
+        <span>Pertes publiées</span>
+        <span>Carnets de l'Observatoire</span>
+        <span>Risque fixe</span>
+      </div>
+    </section>
+  );
+}
+
+function Publications() {
+  return (
+    <section id="publications" className="section">
+      <div className="wrap stack-48">
+        <div className="head">
+          <span className="eyebrow reveal">Ce que l'Observatoire publie</span>
+          <h2 className="reveal">Tout est publié. Rien n'est à copier.</h2>
+          <p className="body reveal">Les positions, les résultats et les réflexions sont partagés en public. La méthode, elle, reste privée.</p>
         </div>
-        <div className="trades-grid">
-          {TRADES.map((t) => (
-            <div key={t.symbol} className="trade-card">
-              <div className="chart-wrap">
-                <img src={t.image} alt={`Trade ${t.symbol}`} />
-                <div className="badges">
-                  <span className="symbol">{t.symbol}</span>
-                  <span className={`direction ${t.direction}`}>{t.direction === "long" ? "Long" : "Short"}</span>
-                </div>
-              </div>
-              <div className="body">
-                <p className="result">{t.result}</p>
-                <p className="desc">{t.desc}</p>
-              </div>
+        <div className="cards">
+          {PUBLICATIONS.map((p) => (
+            <article key={p.num} className="card reveal">
+              <img className="card-img" src={p.img} alt={p.alt} loading="lazy" />
+              <span className="code">{p.num}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Band({ img, label, quote }: { img: string; label: string; quote: string }) {
+  return (
+    <section className="band">
+      <img className="band-img" src={img} alt="" aria-hidden="true" loading="lazy" />
+      <div className="wrap band-copy">
+        <span className="code reveal">{label}</span>
+        <p className="band-quote reveal">{quote}</p>
+      </div>
+    </section>
+  );
+}
+
+function Principes() {
+  return (
+    <section id="observatoire" className="section">
+      <div className="wrap split">
+        <div className="head">
+          <span className="eyebrow reveal">Les principes</span>
+          <h2 className="reveal">Un cadre, pas une opinion.</h2>
+          <p className="body reveal">L'Observatoire ne vend ni signaux ni promesses. Il montre ce que donne un process tenu dans la durée, semaine après semaine.</p>
+        </div>
+        <div className="list">
+          {PRINCIPES.map((p) => (
+            <div key={p.title} className="list-item focus">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
             </div>
           ))}
         </div>
@@ -354,27 +277,23 @@ function TradesShowcase() {
   );
 }
 
-// ─── Méthode ─────────────────────────────────────────────────────────────────
-
-function Methode() {
+function Carnets() {
   return (
-    <section className="section" id="methode">
-      <div className="wrap">
-        <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-          <p className="eyebrow">Architecture analytique</p>
-          <h2>Un processus rigoureux, pas une opinion</h2>
-          <p>Consolidé chaque semaine dans un index propriétaire : le <strong>PCI</strong> (Paradoxi Confluence Index).</p>
+    <section id="carnets" className="section bordered">
+      <div className="wrap stack-40">
+        <div className="head-row">
+          <div className="head">
+            <span className="eyebrow reveal">Carnets de l'Observatoire</span>
+            <h2 className="reveal">Ce que le graphique ne montre pas.</h2>
+          </div>
+          <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Voir sur Instagram ↗</a>
         </div>
-        <div className="timeline reveal reveal-line">
-          {STEPS.map((s) => (
-            <div key={s.num} className="timeline-step reveal">
-              <span className="timeline-dot">{s.num}</span>
-              <div className="timeline-content">
-                <p className="tag">{s.tag}</p>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </div>
-            </div>
+        <div className="carnets">
+          {CARNETS.map((c) => (
+            <figure key={c.label} className="reveal">
+              <img src={c.img} alt={c.alt} loading="lazy" />
+              <figcaption className="code">{c.label}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -382,300 +301,263 @@ function Methode() {
   );
 }
 
-// ─── Features ────────────────────────────────────────────────────────────────
-
-function FeaturesGrid() {
+function Rejoindre() {
   return (
-    <section className="section soft" id="rapport-features">
-      <div className="wrap">
-        <div className="section-head">
-          <p className="eyebrow">Conditions d'accès</p>
-          <h2>Tout ce que vous recevrez, dès maintenant.</h2>
-          <p>L'intégralité du contenu, sans friction. La confiance se gagne par la qualité — pas par les contrats.</p>
-        </div>
-        <div className="features">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="feature reveal">
-              <div className="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">{f.icon}</svg></div>
-              <div><h3>{f.title}</h3><p>{f.desc}</p></div>
-            </div>
-          ))}
+    <section id="rejoindre" className="rejoindre bordered">
+      <img className="rejoindre-img" src={imgProfilOmbre} alt="" aria-hidden="true" loading="lazy" />
+      <div className="wrap rejoindre-copy">
+        <span className="caps reveal">POURQUOI REJOINDRE L'OBSERVATOIRE</span>
+        <h2 className="xl reveal">Conçu pour ceux qui observent.</h2>
+        <p className="body lg reveal">
+          Un cadre de risque clair, des positions documentées et un historique public, gains et pertes compris. Chaque publication montre ce qui a été fait, et ce qu'il reste à travailler.
+        </p>
+        <div className="actions center reveal">
+          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Rejoindre l'Observatoire ↗</a>
+          <a className="btn-dark lg" href="#publications">Voir les publications</a>
         </div>
       </div>
     </section>
   );
 }
 
-// ─── Founder ─────────────────────────────────────────────────────────────────
-
-function Founder() {
+function Fondateur() {
   return (
-    <section className="section">
-      <div className="wrap founder">
-        <div className="founder-portrait">
-          <img src={portraitFounder} alt="Paul Castella, fondateur de PARADOXI Observatory" />
-          <a className="founder-linkedin" href="https://www.linkedin.com/in/paul-c-977b70153/" target="_blank" rel="noopener noreferrer">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 11.02-4.12 2.06 2.06 0 01-.02 4.12zM7.12 20.45H3.56V9h3.56v11.45z" /></svg>
-            <span>
-              <strong>Paul Castella</strong>
-              <em>Fondateur, PAMILYS INVEST · Trader macro indépendant (FX &amp; indices) depuis 2024 · MBA Management &amp; Entrepreneuriat</em>
-            </span>
-          </a>
+    <section className="section bordered fondateur">
+      <img className="fondateur-bg" src={imgFente} alt="" aria-hidden="true" loading="lazy" />
+      <div className="wrap split center-items">
+        <div className="portrait">
+          <img src={portraitPaul} alt="Portrait de Paul Castella, fondateur de PARADOXI Observatory" loading="lazy" />
         </div>
-        <div className="founder-body">
-          <p className="eyebrow">La conviction derrière l'Observatoire</p>
-          <h2 style={{ fontSize: "clamp(1.7rem,2.6vw,2.3rem)", fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.2, margin: "0 0 20px" }}>
-            PARADOXI Observatory existe parce qu'un accès sérieux aux marchés ne devrait pas être réservé aux professionnels.
-          </h2>
-          <p>La majorité des traders particuliers ne manquent pas d'ambition. Ils manquent d'un cadre. PARADOXI a été construit en réponse à ce manque : un processus analytique rigoureux — COT, macro, banques centrales, flux institutionnels — synthétisé pour être lisible, décisionnel et exploitable, sans expérience institutionnelle préalable.</p>
-          <p>Je n'ai pas vocation à vous dire quoi faire. J'ai vocation à vous donner les éléments pour décider vous-même — avec plus de clarté et plus de confiance dans votre propre jugement.</p>
-          <div className="founder-proof">
-            <div className="founder-proof-item reveal">
-              <span className="icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17l6-6 4 4 8-8M21 7v6h-6" /></svg></span>
-              <div><h4>Un processus reproductible, pas une opinion</h4><p>Le même pipeline, la même rigueur, chaque semaine — sans improvisation.</p></div>
-            </div>
-            <div className="founder-proof-item reveal">
-              <span className="icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" /></svg></span>
-              <div><h4>Indépendant par construction</h4><p>Aucun affilié, aucun sponsor — seule la qualité de la recherche compte.</p></div>
-            </div>
-            <div className="founder-proof-item reveal">
-              <span className="icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg></span>
-              <div><h4>Conçu pour des décideurs, pas des suiveurs</h4><p>Les éléments pour un jugement informé — jamais un signal à copier.</p></div>
-            </div>
+        <div className="head">
+          <span className="eyebrow reveal">Le fondateur</span>
+          <h2 className="reveal">Paul Castella</h2>
+          <p className="body reveal">Trader Forex en swing et coach swing chez Breakout Trading Academy. PARADOXI Observatory est l'endroit où il rend son trading public, trade après trade.</p>
+          <p className="body reveal">Pas de signaux, pas de raccourci. Juste un process, appliqué et documenté.</p>
+          <div className="actions">
+            <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-// ─── Testimonials ────────────────────────────────────────────────────────────
-
-function Testimonials() {
-  const items = [...TESTIMONIALS, ...TESTIMONIALS];
-  return (
-    <section className="section soft">
-      <div className="wrap">
-        <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-          <p className="eyebrow">Ils lisent PARADOXI</p>
-          <h2>Ce qu'en disent mes lecteurs</h2>
-        </div>
-        <div className="testimonials-viewport">
-          <div className="testimonials-grid">
-            {items.map((t, i) => (
-              <div key={i} className="testimonial">
-                <span className="stars">★★★★★</span>
-                <p className="quote">{t.quote}</p>
-                <div className="author">
-                  <span className="avatar">{t.initials}</span>
-                  <div>
-                    <p className="name">{t.name}</p>
-                    <p className="role">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Qualify ─────────────────────────────────────────────────────────────────
-
-function QualifyCheckIcon() {
-  return <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>;
-}
-
-function Qualify() {
-  return (
-    <section className="section" id="pour-qui">
-      <div className="wrap">
-        <div className="qualify-card">
-          <div className="qualify-lead">
-            <h2>Cette lecture est-elle pour vous ?</h2>
-            <p className="qualify-intro">
-              Vous en avez sûrement assez de lire des analyses contradictoires, ou de suivre un signal sans jamais comprendre le raisonnement derrière. Ce n'est pas un problème de discipline — c'est un problème de méthode. Voici si la mienne peut vous servir.
-            </p>
-          </div>
-          <div>
-            <ul className="qualify-list">
-              {QUALIFY_ITEMS.map((item) => (
-                <li key={item} className="qualify-item reveal">
-                  <span className="qualify-check"><QualifyCheckIcon /></span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <a href="#pricing" className="btn-primary qualify-cta">Voir si mon travail vous correspond →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Pricing ─────────────────────────────────────────────────────────────────
-
-function CheckIcon() {
-  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5" /></svg>;
-}
-
-function Pricing() {
-  return (
-    <section className="section" id="pricing">
-      <div className="wrap">
-        <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-          <p className="eyebrow">Abonnement</p>
-          <h2>Un tarif simple, sans surprise.</h2>
-        </div>
-        <div className="pricing-grid">
-          <div className="price-card">
-            <span className="price-badge">Période de lancement · Terminée</span>
-            <p className="price-amount" style={{ textDecoration: "line-through", color: "var(--text-faint)" }}>Gratuit</p>
-            <p className="price-desc">L'accès complet était offert sans condition pendant la période de lancement.</p>
-            <ul className="price-list">
-              {PLAN_CHECKLIST.slice(0, 3).map((item) => <li key={item}><CheckIcon />{item}</li>)}
-            </ul>
-            <span className="price-cta">Offre expirée</span>
-          </div>
-          <div className="price-card">
-            <span className="price-badge">Membre</span>
-            <p className="price-amount">49,99&nbsp;€<span>/mois</span></p>
-            <p className="price-desc">Tarif préférentiel réservé aux membres déjà inscrits avant l'ouverture.</p>
-            <ul className="price-list">
-              {PLAN_CHECKLIST.map((item) => <li key={item}><CheckIcon />{item}</li>)}
-            </ul>
-            <Link to="/abonnement" className="price-cta">Souscrire</Link>
-          </div>
-          <div className="price-card featured">
-            <span className="price-badge">Disponible maintenant</span>
-            <p className="price-amount">69,99&nbsp;€<span>/mois</span></p>
-            <p className="price-desc">L'accès complet — rapports, scorecard, watchlist, décisions de trades. Sans engagement.</p>
-            <ul className="price-list">
-              <li><CheckIcon />Rapport Macro Hebdomadaire</li>
-              <li><CheckIcon />FX Scorecard</li>
-              <li><CheckIcon />Central Bank Watch</li>
-              <li><CheckIcon />Weekly Bias &amp; Décisions de Trades</li>
-            </ul>
-            <Link to="/abonnement" className="price-cta">Souscrire</Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── FAQ ─────────────────────────────────────────────────────────────────────
 
 function Faq() {
   return (
-    <section className="section soft" id="faq">
-      <div className="wrap">
-        <div className="faq-layout">
-          <div className="faq-phone">
-            <img src={mobileMockup} alt="PARADOXI Observatory sur mobile — profil du fondateur" />
-          </div>
-          <div>
-            <div className="section-head">
-              <p className="eyebrow">Questions fréquentes</p>
-              <h2>Tout ce qu'il faut savoir</h2>
-            </div>
-            <div className="faq-list">
-              {FAQ.map((f, i) => (
-                <details key={f.q} className="faq-item" open={i === 0}>
-                  <summary>{f.q}<span className="plus">+</span></summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+    <section id="faq" className="section bordered">
+      <div className="wrap split">
+        <div className="head">
+          <span className="eyebrow reveal">FAQ</span>
+          <h2 className="reveal">Questions fréquentes</h2>
+          <img className="faq-img" src={imgEclipse} alt="Éclipse en points lumineux" loading="lazy" />
+        </div>
+        <div className="list">
+          {FAQ.map((f, i) => (
+            <details key={f.q} className="faq-item" open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-// ─── Footer ──────────────────────────────────────────────────────────────────
+function FinalCta() {
+  return (
+    <section className="final bordered">
+      <img className="final-img" src={imgCouronne} alt="" aria-hidden="true" loading="lazy" />
+      <div className="wrap final-copy">
+        <h2 className="reveal">Inscriptions fermées.</h2>
+        <p className="body reveal">Les prochaines ouvertures seront annoncées sur LinkedIn. En attendant, chaque position y est publiée.</p>
+        <div className="actions center reveal">
+          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Footer() {
   return (
     <footer className="footer">
-      <div className="wrap">
-        <div className="footer-grid">
-          <div>
-            <img className="footer-logo" src={paradoxiLogoLight} alt="PARADOXI Observatory" />
-            <p className="blurb">L'observatoire de recherche pour ceux qui ont décidé de comprendre les marchés — pas de les subir.</p>
+      <img className="footer-art" src={imgConstruction} alt="" aria-hidden="true" loading="lazy" />
+      <div className="wrap footer-inner">
+        <div className="footer-cols">
+          <div className="footer-brand">
+            <img className="logo" src={logoWhite} alt="PARADOXI Observatory" />
+            <span className="muted">La structure d'abord.</span>
+            <span className="rule" />
+            <div className="socials">
+              <a href={LINKEDIN} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></svg>
+              </a>
+              <a href={INSTAGRAM} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5v.01" /></svg>
+              </a>
+            </div>
           </div>
-          <div>
-            <h4>Navigation</h4>
-            <ul><li><a href="#rapport">Rapport</a></li><li><a href="#methode">Méthode</a></li><li><a href="#faq">FAQ</a></li></ul>
-          </div>
-          <div>
-            <h4>Abonnement</h4>
-            <ul><li><a href="#pricing">Tarifs</a></li><li><a href="#pricing">S'abonner</a></li></ul>
-          </div>
-          <div>
-            <h4>Légal</h4>
-            <ul>
-              <li><Link to="/mentions-legales">Mentions légales</Link></li>
-              <li><Link to="/cgv">CGV</Link></li>
-              <li><Link to="/confidentialite">Confidentialité</Link></li>
-            </ul>
+          <nav aria-label="L'Observatoire" className="footer-col">
+            <span className="footer-title">L'Observatoire</span>
+            <a href="#publications">Publications</a>
+            <a href="#observatoire">Principes</a>
+            <a href="#carnets">Carnets</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <nav aria-label="PARADOXI" className="footer-col">
+            <span className="footer-title">PARADOXI</span>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="/mentions-legales">Mentions légales</a>
+            <a href="/confidentialite">Confidentialité</a>
+          </nav>
+          <div className="footer-cta">
+            <span className="footer-claim">Observer avant d'agir.</span>
+            <p className="muted">Les inscriptions sont fermées. Les prochaines ouvertures seront annoncées sur LinkedIn.</p>
+            <a className="btn-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
           </div>
         </div>
         <div className="footer-bottom">
-          CONFIDENTIEL · Contenu éducatif et informatif uniquement. PARADOXI Observatory ne constitue en aucun cas un conseil en investissement. Le trading comporte un risque élevé de perte en capital.<br />
-          © {new Date().getFullYear()} PAMILYS INVEST — PARADOXI Observatory. Tous droits réservés.
+          <p>Contenu éducatif et informatif uniquement. PARADOXI Observatory ne constitue en aucun cas un conseil en investissement. Le trading comporte un risque élevé de perte en capital.</p>
+          <span>© {new Date().getFullYear()} PARADOXI Observatory</span>
         </div>
       </div>
     </footer>
   );
 }
 
-// ─── App modal ───────────────────────────────────────────────────────────────
-
-function AppModal({ onClose }: { onClose: () => void }) {
+function PdoStyles() {
   return (
-    <div className="app-modal is-open" id="app-modal">
-      <div className="app-modal-backdrop" onClick={onClose} />
-      <div className="app-modal-panel">
-        <button type="button" className="app-modal-close" aria-label="Fermer" onClick={onClose}>✕</button>
-        <div className="app-modal-hero">
-          <img className="app-modal-icon" src={appIcon} alt="Icône de l'application PARADOXI Observatory" />
-          <h3>La recherche macro de PARADOXI, toujours à portée de main.</h3>
-          <p>Rapports, biais directionnels et alertes reçus en notification, lus hors-ligne, archivés automatiquement.</p>
-          <div className="app-modal-notif">
-            <img src={appNotification} alt="Aperçu d'une notification PARADOXI Observatory" />
-          </div>
-        </div>
-        <div className="app-modal-features">
-          <div className="app-modal-feature">
-            <span className="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" /></svg></span>
-            <div><h4>Rapports en notification</h4><p>Votre édition arrive sur l'écran verrouillé, chaque dimanche.</p></div>
-          </div>
-          <div className="app-modal-feature">
-            <span className="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19V6a2 2 0 012-2h12a2 2 0 012 2v13M4 19a2 2 0 002 2h12a2 2 0 002-2M4 19h16M9 9h6m-6 4h6" /></svg></span>
-            <div><h4>Lecture hors-ligne</h4><p>Tous vos rapports disponibles sans connexion.</p></div>
-          </div>
-          <div className="app-modal-feature">
-            <span className="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18M7 15l4-6 3 4 5-8" /></svg></span>
-            <div><h4>Watchlist synchronisée</h4><p>Le FX Scorecard mis à jour en continu.</p></div>
-          </div>
-          <div className="app-modal-feature">
-            <span className="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z" /></svg></span>
-            <div><h4>Archives illimitées</h4><p>Chaque édition passée, cherchable et classée.</p></div>
-          </div>
-        </div>
-        <div className="app-modal-roadmap">
-          <div><span className="dot active">✓</span><span>Conception</span></div>
-          <div><span className="dot active">✓</span><span>Architecture</span></div>
-          <div><span className="dot future">3</span><span>Bêta fermée</span></div>
-          <div><span className="dot future">4</span><span>Lancement</span></div>
-        </div>
-      </div>
-    </div>
+    <style>{`
+.pdo{ --bg:#0a0a0a; --card:#0e0e0e; --card2:#121212; --text:#f5f5f5; --muted:#a3a3a3; --faint:#8a8a8a; --line:rgba(255,255,255,.08);
+  background:var(--bg); color:var(--text); font-family:"Inter Tight", Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+.pdo *{ box-sizing:border-box; }
+.pdo img{ max-width:100%; display:block; }
+.pdo a{ color:inherit; text-decoration:none; }
+.pdo h1,.pdo h2,.pdo h3,.pdo p{ margin:0; }
+.pdo .wrap{ max-width:1200px; margin:0 auto; padding:0 24px; position:relative; }
+.pdo .code{ font-family:Saira, sans-serif; font-size:13px; letter-spacing:.24em; color:var(--faint); }
+.pdo .muted{ color:var(--muted); } .pdo .faint{ color:var(--faint); }
+.pdo .grid-bg{ background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:56px 56px; }
+.pdo .bordered{ border-top:1px solid rgba(255,255,255,.06); }
+
+.pdo .btn-light{ display:inline-flex; align-items:center; background:#ededed; color:#111; font-size:14px; font-weight:500; border-radius:10px; padding:10px 16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.5); transition:transform .15s ease, background .15s ease; }
+.pdo .btn-light:hover{ background:#fff; transform:translateY(-1px); }
+.pdo .btn-ghost{ display:inline-flex; align-items:center; font-size:14px; color:#e5e5e5; border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:11px 18px; transition:border-color .15s ease; }
+.pdo .btn-ghost:hover{ border-color:rgba(255,255,255,.35); }
+.pdo .btn-dark{ display:inline-flex; align-items:center; background:#1c1c1c; color:#f5f5f5; font-weight:500; border-radius:12px; border:1px solid rgba(255,255,255,.14); }
+.pdo .lg{ font-size:16px; padding:14px 24px; border-radius:12px; }
+.pdo .actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.pdo .actions.center{ justify-content:center; }
+
+.pdo .nav{ position:sticky; top:0; z-index:40; background:rgba(10,10,10,.85); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.06); }
+.pdo .nav-inner{ max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+.pdo .logo{ height:32px; width:auto; }
+.pdo .nav-links{ display:flex; flex-wrap:wrap; gap:28px; font-size:14px; color:var(--muted); }
+.pdo .nav-links a:hover{ color:var(--text); }
+.pdo .nav-actions{ display:flex; align-items:center; gap:10px; }
+.pdo .pill-closed{ font-size:13px; color:var(--muted); border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:10px 14px; }
+@media (max-width:760px){ .pdo .nav-links,.pdo .pill-closed{ display:none; } }
+
+.pdo .hero{ position:relative; overflow:hidden; padding:120px 0 72px; }
+.pdo .hero-img{ position:absolute; top:0; right:0; width:min(1500px,115%); height:760px; object-fit:cover; object-position:right center; mix-blend-mode:lighten; pointer-events:none; }
+@media (max-width:760px){ .pdo .hero{ padding-top:72px; } .pdo .hero-img{ width:100%; height:560px; opacity:.28; object-position:72% center; } .pdo .board{ margin-top:64px; } .pdo .rejoindre-img{ opacity:.35; } .pdo .band-img,.pdo .final-img,.pdo .fondateur-bg{ opacity:.4; } }
+.pdo .hero-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:22px; }
+.pdo .badge{ font-size:13px; border:1px solid rgba(255,255,255,.16); background:#0f0f0f; border-radius:999px; padding:6px 14px; color:#e5e5e5; }
+.pdo h1{ font-size:clamp(40px,6vw,72px); line-height:1.04; font-weight:600; letter-spacing:-.03em; }
+.pdo .lede{ max-width:520px; font-size:18px; line-height:1.55; color:var(--muted); }
+.pdo .meta{ font-size:13px; color:var(--faint); }
+.pdo .board{ margin-top:120px; border:1px solid var(--line); border-radius:20px; background:var(--card); padding:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.pdo .board-card{ border:1px solid rgba(255,255,255,.07); border-radius:14px; background:var(--card2); padding:18px; display:flex; flex-direction:column; gap:10px; font-size:14px; }
+.pdo .board-card .k{ font-size:12px; color:var(--faint); letter-spacing:.04em; }
+.pdo .board-card .big{ font-size:40px; font-weight:600; letter-spacing:-.02em; }
+.pdo .board-card .row{ display:flex; justify-content:space-between; }
+.pdo .board-card.photo{ position:relative; overflow:hidden; padding:0; min-height:190px; }
+.pdo .board-card.photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.85; }
+.pdo .code.over{ position:absolute; left:16px; bottom:14px; font-size:12px; color:var(--text); }
+
+.pdo .marquee{ border-top:1px solid rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.06); padding:22px 0; overflow:hidden; }
+.pdo .marquee-row{ display:flex; justify-content:center; flex-wrap:wrap; gap:36px; font-size:14px; color:var(--faint); padding:0 24px; }
+
+.pdo .section{ position:relative; overflow:hidden; padding:112px 0; }
+.pdo .stack-48{ display:flex; flex-direction:column; gap:48px; } .pdo .stack-40{ display:flex; flex-direction:column; gap:40px; }
+.pdo .head{ display:flex; flex-direction:column; gap:14px; max-width:640px; }
+.pdo .head-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; }
+.pdo .eyebrow{ font-size:13px; color:var(--faint); }
+.pdo h2{ font-size:clamp(30px,4vw,44px); line-height:1.1; font-weight:600; letter-spacing:-.02em; }
+.pdo .body{ font-size:17px; line-height:1.6; color:var(--muted); }
+.pdo .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.pdo .card{ border:1px solid var(--line); border-radius:18px; background:var(--card); padding:28px; display:flex; flex-direction:column; gap:14px; }
+.pdo .card-img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; mix-blend-mode:lighten; }
+.pdo .card h3{ font-size:22px; font-weight:600; }
+.pdo .card p{ font-size:15px; line-height:1.6; color:var(--muted); }
+
+.pdo .band{ position:relative; overflow:hidden; min-height:520px; display:flex; align-items:center; padding:80px 0; border-top:1px solid rgba(255,255,255,.06); }
+.pdo .band-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right center; mix-blend-mode:lighten; pointer-events:none; }
+.pdo .band-copy{ width:100%; display:flex; flex-direction:column; gap:16px; }
+.pdo .band-quote{ max-width:620px; font-size:clamp(30px,4vw,48px); line-height:1.12; font-weight:600; letter-spacing:-.02em; }
+
+.pdo .split{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:56px; align-items:start; }
+.pdo .split.center-items{ align-items:center; }
+.pdo .list{ display:flex; flex-direction:column; }
+.pdo .list-item{ border-top:1px solid var(--line); padding:22px 0; display:flex; flex-direction:column; gap:6px; }
+.pdo .list-item:last-child{ border-bottom:1px solid var(--line); }
+.pdo .list-item h3{ font-size:18px; font-weight:600; }
+.pdo .list-item p{ font-size:15px; line-height:1.6; color:var(--muted); }
+
+.pdo .carnets{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+.pdo .carnets figure{ margin:0; display:flex; flex-direction:column; gap:10px; }
+.pdo .carnets img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:14px; }
+.pdo .carnets figcaption{ font-size:12px; color:var(--muted); }
+
+.pdo .rejoindre{ position:relative; overflow:hidden; padding:120px 0 0; min-height:980px; }
+.pdo .rejoindre-img{ position:absolute; left:50%; top:300px; transform:translateX(-50%); width:min(760px,100%); height:auto; opacity:.55; mix-blend-mode:lighten; pointer-events:none; }
+.pdo .rejoindre-copy{ max-width:880px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:22px; }
+.pdo .caps{ font-size:14px; letter-spacing:.04em; color:#e5e5e5; }
+.pdo h2.xl{ font-size:clamp(36px,5vw,60px); line-height:1.05; letter-spacing:-.03em; }
+.pdo .body.lg{ max-width:720px; font-size:19px; line-height:1.55; }
+
+.pdo .fondateur-bg{ position:absolute; top:0; right:0; width:70%; height:100%; object-fit:cover; object-position:right top; opacity:.6; mix-blend-mode:lighten; pointer-events:none; }
+.pdo .portrait{ border-radius:18px; overflow:hidden; aspect-ratio:4/5; max-width:460px; width:100%; border:1px solid var(--line); background:#000; }
+.pdo .portrait img{ width:100%; height:100%; object-fit:cover; }
+
+.pdo .faq-img{ width:100%; max-width:380px; aspect-ratio:4/5; object-fit:cover; border-radius:16px; margin-top:16px; mix-blend-mode:lighten; }
+.pdo .faq-item{ border-top:1px solid var(--line); padding:20px 0; }
+.pdo .faq-item:last-child{ border-bottom:1px solid var(--line); }
+.pdo .faq-item summary{ cursor:pointer; font-size:17px; font-weight:500; }
+.pdo .faq-item p{ margin-top:12px; font-size:15px; line-height:1.6; color:var(--muted); }
+
+.pdo .final{ position:relative; overflow:hidden; padding:160px 0; }
+.pdo .final-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right center; mix-blend-mode:lighten; pointer-events:none; }
+.pdo .final-copy{ max-width:720px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px; }
+
+.pdo .footer{ position:relative; overflow:hidden; border-top:1px solid rgba(255,255,255,.06); padding:88px 0 40px; }
+.pdo .footer-art{ position:absolute; right:-40px; bottom:-40px; height:520px; width:auto; opacity:.7; mix-blend-mode:lighten; pointer-events:none; }
+.pdo .footer-inner{ display:flex; flex-direction:column; gap:72px; }
+.pdo .footer-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:40px; }
+.pdo .footer-brand{ display:flex; flex-direction:column; gap:18px; font-size:15px; }
+.pdo .footer-brand .logo{ height:34px; align-self:flex-start; }
+.pdo .rule{ height:1px; width:140px; background:rgba(255,255,255,.1); }
+.pdo .socials{ display:flex; gap:14px; color:var(--muted); }
+.pdo .socials a:hover{ color:var(--text); }
+.pdo .footer-col{ display:flex; flex-direction:column; gap:14px; font-size:15px; color:var(--muted); }
+.pdo .footer-col a:hover{ color:var(--text); }
+.pdo .footer-title{ font-size:16px; font-weight:500; color:var(--text); margin-bottom:6px; }
+.pdo .footer-cta{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; font-size:15px; line-height:1.6; }
+.pdo .footer-claim{ font-size:18px; font-weight:500; }
+.pdo .footer-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; border-top:1px solid rgba(255,255,255,.06); padding-top:24px; font-size:12px; line-height:1.6; color:var(--faint); }
+.pdo .footer-bottom p{ max-width:760px; }
+
+.pdo .in{ animation:pdo-up .9s cubic-bezier(.22,1,.36,1) both; }
+.pdo .d1{ animation-delay:.12s } .pdo .d2{ animation-delay:.26s } .pdo .d3{ animation-delay:.4s } .pdo .d4{ animation-delay:.52s } .pdo .d5{ animation-delay:.68s }
+@keyframes pdo-up{ from{ opacity:0; transform:translateY(64px) } to{ opacity:1; transform:none } }
+.pdo .reveal{ opacity:0; transform:translateY(64px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+.pdo .reveal.is-visible{ opacity:1; transform:none; }
+@keyframes pdo-dim{ from{ opacity:.3 } to{ opacity:1 } }
+@supports (animation-timeline: view()){ .pdo .focus{ animation:pdo-dim linear both; animation-timeline:view(); animation-range:entry 60% cover 45%; } }
+@media (prefers-reduced-motion: reduce){ .pdo .in,.pdo .focus{ animation:none } .pdo .reveal{ opacity:1; transform:none; transition:none } }
+`}</style>
   );
 }
-

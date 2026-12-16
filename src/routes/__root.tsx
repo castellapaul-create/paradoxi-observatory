@@ -72,8 +72,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PARADOXI Observatory — Lettre macro FX hebdomadaire" },
-      { name: "description", content: "Recevez gratuitement la lettre macro FX hebdomadaire PARADOXI Observatory." },
+      { title: "PARADOXI Observatory — La structure d'abord" },
+      { name: "description", content: "Un observatoire indépendant de swing trading sur le Forex, documenté en public. Risque fixe, résultats en %, pertes comprises." },
       { name: "author", content: "PARADOXI Observatory" },
       {
         "script:ld+json": {
@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           sameAs: ["https://www.linkedin.com/in/paul-c-977b70153/"],
         },
       },
-      { property: "og:title", content: "PARADOXI Observatory — Lettre macro FX hebdomadaire" },
-      { property: "og:description", content: "Recevez gratuitement la lettre macro FX hebdomadaire PARADOXI Observatory." },
+      { property: "og:title", content: "PARADOXI Observatory — La structure d'abord" },
+      { property: "og:description", content: "Un observatoire indépendant de swing trading sur le Forex, documenté en public. Risque fixe, résultats en %, pertes comprises." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Paradoxi" },
-      { name: "twitter:title", content: "PARADOXI Observatory — Lettre macro FX hebdomadaire" },
-      { name: "twitter:description", content: "Recevez gratuitement la lettre macro FX hebdomadaire PARADOXI Observatory." },
+      { name: "twitter:title", content: "PARADOXI Observatory — La structure d'abord" },
+      { name: "twitter:description", content: "Un observatoire indépendant de swing trading sur le Forex, documenté en public. Risque fixe, résultats en %, pertes comprises." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/HkLpv5xJrAVyjaAwgpg7cvyDuPd2/social-images/social-1780049043957-ChatGPT_Image_9_mars_2026_à_16_49_45.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/HkLpv5xJrAVyjaAwgpg7cvyDuPd2/social-images/social-1780049043957-ChatGPT_Image_9_mars_2026_à_16_49_45.webp" },
     ],
