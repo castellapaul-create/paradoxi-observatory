@@ -23,6 +23,7 @@ import carnet006 from "@/assets/site/carnet-006.jpg";
 
 const LINKEDIN = "https://www.linkedin.com/in/paul-c-977b70153/";
 const INSTAGRAM = "https://www.instagram.com/paradoxi.observatory/";
+const TELEGRAM = "https://t.me/paradoxiobservatory";
 
 const PUBLICATIONS = [
   {
@@ -68,7 +69,7 @@ const FAQ = [
   { q: "Qu'est-ce que PARADOXI Observatory ?", a: "Un observatoire indépendant où un trader Forex en swing publie ses positions, ses résultats et ses réflexions, en toute transparence." },
   { q: "Pourquoi les inscriptions sont-elles fermées ?", a: "L'Observatoire ne propose pas d'accès payant pour le moment. Les prochaines ouvertures seront annoncées sur LinkedIn." },
   { q: "La stratégie est-elle partagée ?", a: "Non. Les positions et les résultats sont publics, la méthode reste privée." },
-  { q: "Où suivre les publications ?", a: "Sur LinkedIn pour les positions et les recaps, et sur Instagram pour les Carnets de l'Observatoire." },
+  { q: "Où suivre les publications ?", a: "Sur LinkedIn pour les positions et les recaps, sur le canal Telegram The Paradoxi pour suivre les trades au fil de l'eau, et sur Instagram pour les Carnets de l'Observatoire." },
   { q: "Est-ce un conseil en investissement ?", a: "Non. Tout le contenu est éducatif et informatif. Le trading comporte un risque élevé de perte en capital." },
 ];
 
@@ -336,6 +337,7 @@ function Fondateur() {
           <div className="actions">
             <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a className="btn-ghost" href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
           </div>
         </div>
       </div>
@@ -371,9 +373,10 @@ function FinalCta() {
       <img className="final-img" src={imgCouronne} alt="" aria-hidden="true" loading="lazy" />
       <div className="wrap final-copy">
         <h2 className="reveal">Inscriptions fermées.</h2>
-        <p className="body reveal">Les prochaines ouvertures seront annoncées sur LinkedIn. En attendant, chaque position y est publiée.</p>
+        <p className="body reveal">Les prochaines ouvertures seront annoncées sur LinkedIn. En attendant, chaque position est publiée sur LinkedIn et sur le canal Telegram.</p>
         <div className="actions center reveal">
           <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
+          <a className="btn-ghost lg" href={TELEGRAM} target="_blank" rel="noopener noreferrer">Canal Telegram ↗</a>
         </div>
       </div>
     </section>
@@ -397,6 +400,9 @@ function Footer() {
               <a href={INSTAGRAM} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5v.01" /></svg>
               </a>
+              <a href={TELEGRAM} aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3-3.5" /></svg>
+              </a>
             </div>
           </div>
           <nav aria-label="L'Observatoire" className="footer-col">
@@ -410,6 +416,7 @@ function Footer() {
             <span className="footer-title">PARADOXI</span>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a>
             <a href="/mentions-legales">Mentions légales</a>
             <a href="/confidentialite">Confidentialité</a>
           </nav>
