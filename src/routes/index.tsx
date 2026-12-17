@@ -461,7 +461,7 @@ function PdoStyles() {
 
 .pdo .nav{ position:sticky; top:0; z-index:40; background:rgba(10,10,10,.85); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.06); }
 .pdo .nav-inner{ max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
-.pdo .logo{ height:32px; width:auto; }
+.pdo .logo{ height:36px; width:auto; }
 .pdo .nav-links{ display:flex; flex-wrap:wrap; gap:28px; font-size:14px; color:var(--muted); }
 .pdo .nav-links a:hover{ color:var(--text); }
 .pdo .nav-actions{ display:flex; align-items:center; gap:10px; }
