@@ -413,7 +413,7 @@ function FinalCta() {
 function Footer() {
   return (
     <footer className="footer">
-      <img className="footer-art" src={imgConstruction} alt="" aria-hidden="true" loading="lazy" />
+      <img className="footer-art" src={imgConstruction} alt="" aria-hidden="true" />
       <div className="wrap footer-inner">
         <div className="footer-cols">
           <div className="footer-brand">
@@ -475,6 +475,7 @@ function PdoStyles() {
 .pdo .code{ font-family:Saira, sans-serif; font-size:13px; letter-spacing:.24em; color:var(--faint); }
 .pdo .muted{ color:var(--muted); } .pdo .faint{ color:var(--faint); }
 .pdo .grid-bg{ background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:56px 56px; }
+.pdo.px-on .hero-img{ mix-blend-mode:screen; }
 .pdo .bordered{ border-top:1px solid rgba(255,255,255,.06); }
 
 .pdo .btn-light{ display:inline-flex; align-items:center; background:#ededed; color:#111; font-size:14px; font-weight:500; border-radius:10px; padding:10px 16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.5); transition:transform .15s ease, background .15s ease; }
