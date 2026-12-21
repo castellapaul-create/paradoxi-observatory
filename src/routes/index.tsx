@@ -486,8 +486,13 @@ function PdoStyles() {
 .pdo.px-on .hero-img{ mix-blend-mode:screen; }
 .pdo .px-pause,.pdo .px-hold{ display:none !important; }
 .pdo{ font-variant-emoji:text; }
+@media (min-width:1441px){
+.pdo.pdo.px-on .px-portal h2,.pdo.pdo.px-on .section h2,.pdo.pdo.px-on .band-quote,.pdo.pdo.px-on .xl{ font-size:66px; }
+.pdo.pdo.px-on :is(.px-story,.px-space) :is(.xl,h2,.band-quote){ font-size:min(72px,8.75svh); }
+.pdo.pdo.px-on .hero h1{ font-size:80px; }
+}
 body{ background:#000; }
-.pdo.pdo{ --frame:clamp(8px,1.1vw,16px); margin:var(--frame); border:1px solid rgba(255,255,255,.09); border-radius:clamp(14px,1.6vw,26px); overflow:clip; min-height:calc(100vh - 2 * var(--frame)); box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 30px 80px rgba(0,0,0,.6); }
+.pdo.pdo{ --frame:clamp(8px,1.1vw,16px); margin:var(--frame) auto; width:calc(100% - 2 * var(--frame)); max-width:1320px; border:1px solid rgba(255,255,255,.09); border-radius:clamp(14px,1.6vw,26px); overflow:clip; min-height:calc(100vh - 2 * var(--frame)); box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 30px 80px rgba(0,0,0,.6); }
 .pdo .bordered{ border-top:1px solid rgba(255,255,255,.06); }
 
 .pdo .btn-light{ display:inline-flex; align-items:center; background:#ededed; color:#111; font-size:14px; font-weight:500; border-radius:10px; padding:10px 16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.5); transition:transform .15s ease, background .15s ease; }
