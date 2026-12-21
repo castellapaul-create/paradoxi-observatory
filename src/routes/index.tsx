@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { useReveal } from "@/hooks/use-reveal";
 import logoWhite from "@/assets/site/logo-white.png";
@@ -113,8 +114,34 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function useParadoxiMotion() {
+  useEffect(() => {
+    const w = window as Window & {
+      ParadoxiMotion?: () => void | (() => void);
+    };
+    let dispose: void | (() => void);
+    const init = () => {
+      dispose = w.ParadoxiMotion?.();
+    };
+    const s = document.createElement("script");
+    if (w.ParadoxiMotion) init();
+    else {
+      s.src = "/paradoxi-motion.js";
+      s.setAttribute("data-manual", "");
+      s.onload = init;
+      document.head.appendChild(s);
+    }
+    return () => {
+      s.onload = null;
+      s.remove();
+      if (typeof dispose === "function") dispose();
+    };
+  }, []);
+}
+
 function Index() {
   useReveal();
+  useParadoxiMotion();
   return (
     <div className="pdo">
       <PdoStyles />
