@@ -177,7 +177,7 @@ function Nav() {
         </nav>
         <div className="nav-actions">
           <span className="pill-closed">Inscriptions fermées</span>
-          <a className="btn-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
+          <a className="btn-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗︎</a>
         </div>
       </div>
     </header>
@@ -195,7 +195,7 @@ function Hero() {
           Un observatoire indépendant de swing trading sur le Forex. Chaque position est documentée en public, avec un risque fixe par trade et des résultats publiés en %, pertes comprises.
         </p>
         <div className="actions in d3">
-          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre les publications ↗</a>
+          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre les publications ↗︎</a>
           <a className="btn-ghost lg" href="#publications">Ce que l'Observatoire publie</a>
         </div>
         <span className="meta in d4">Inscriptions fermées · Swing · Structure · Discipline</span>
@@ -314,7 +314,7 @@ function Carnets() {
             <span className="eyebrow reveal">Carnets de l'Observatoire</span>
             <h2 className="reveal">Ce que le graphique ne montre pas.</h2>
           </div>
-          <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Voir sur Instagram ↗</a>
+          <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Voir sur Instagram ↗︎</a>
         </div>
         <div className="carnets">
           {CARNETS.map((c) => (
@@ -340,7 +340,7 @@ function Rejoindre() {
           Un cadre de risque clair, des positions documentées et un historique public, gains et pertes compris. Chaque publication montre ce qui a été fait, et ce qu'il reste à travailler.
         </p>
         <div className="actions center reveal">
-          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Rejoindre l'Observatoire ↗</a>
+          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Rejoindre l'Observatoire ↗︎</a>
           <a className="btn-dark lg" href="#publications">Voir les publications</a>
         </div>
       </div>
@@ -362,9 +362,9 @@ function Fondateur() {
           <p className="body reveal">Trader Forex en swing et coach swing chez Breakout Trading Academy. PARADOXI Observatory est l'endroit où il rend son trading public, trade après trade.</p>
           <p className="body reveal">Pas de signaux, pas de raccourci. Juste un process, appliqué et documenté.</p>
           <div className="actions">
-            <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a className="btn-ghost" href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a>
+            <a className="btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram ↗︎</a>
+            <a className="btn-ghost" href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram ↗︎</a>
           </div>
         </div>
       </div>
@@ -402,8 +402,8 @@ function FinalCta() {
         <h2 className="reveal">Inscriptions fermées.</h2>
         <p className="body reveal">Les prochaines ouvertures seront annoncées sur LinkedIn. En attendant, chaque position est publiée sur LinkedIn et sur le canal Telegram.</p>
         <div className="actions center reveal">
-          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
-          <a className="btn-ghost lg" href={TELEGRAM} target="_blank" rel="noopener noreferrer">Canal Telegram ↗</a>
+          <a className="btn-light lg" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗︎</a>
+          <a className="btn-ghost lg" href={TELEGRAM} target="_blank" rel="noopener noreferrer">Canal Telegram ↗︎</a>
         </div>
       </div>
     </section>
@@ -450,7 +450,7 @@ function Footer() {
           <div className="footer-cta">
             <span className="footer-claim">Observer avant d'agir.</span>
             <p className="muted">Les inscriptions sont fermées. Les prochaines ouvertures seront annoncées sur LinkedIn.</p>
-            <a className="btn-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
+            <a className="btn-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗︎</a>
           </div>
         </div>
         <div className="footer-bottom">
@@ -476,6 +476,8 @@ function PdoStyles() {
 .pdo .muted{ color:var(--muted); } .pdo .faint{ color:var(--faint); }
 .pdo .grid-bg{ background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:56px 56px; }
 .pdo.px-on .hero-img{ mix-blend-mode:screen; }
+.pdo .px-pause,.pdo .px-hold{ display:none !important; }
+.pdo{ font-variant-emoji:text; }
 body{ background:#000; }
 .pdo.pdo{ --frame:clamp(8px,1.1vw,16px); margin:var(--frame); border:1px solid rgba(255,255,255,.09); border-radius:clamp(14px,1.6vw,26px); overflow:clip; min-height:calc(100vh - 2 * var(--frame)); box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 30px 80px rgba(0,0,0,.6); }
 .pdo .bordered{ border-top:1px solid rgba(255,255,255,.06); }

@@ -960,7 +960,7 @@ function mount(root=document.querySelector('.pdo')) {
  frequencies.innerHTML=`<div class="wrap stack-40">
   <div class="head-row">
     <div class="head"><span class="eyebrow reveal">FREQUENCIES</span><h2 class="reveal" id="px-audio-title">Ce qui se joue avant le clic.</h2></div>
-    <a class="btn-ghost" href="https://www.linkedin.com/in/paul-c-977b70153/" target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗</a>
+    <a class="btn-ghost" href="https://www.linkedin.com/in/paul-c-977b70153/" target="_blank" rel="noopener noreferrer">Suivre sur LinkedIn ↗︎</a>
   </div>
   <article class="px-track-art reveal">
    <div class="px-sonic" aria-hidden="true"></div>
