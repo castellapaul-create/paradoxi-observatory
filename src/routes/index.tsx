@@ -7,6 +7,7 @@ import heroProfil from "@/assets/site/hero-profil.jpg";
 import imgOrigami from "@/assets/site/origami.jpg";
 import imgGyroscope from "@/assets/site/gyroscope.jpg";
 import imgPlanete from "@/assets/site/planete.jpg";
+import imgFrequences from "@/assets/site/frequences.jpg";
 import imgAnneaux from "@/assets/site/anneaux.jpg";
 import imgAtlas from "@/assets/site/atlas.jpg";
 import imgProfilOmbre from "@/assets/site/profil-ombre.jpg";
@@ -47,6 +48,13 @@ const PUBLICATIONS = [
     alt: "Planète en croissant entourée d'un anneau",
     title: "Carnets de l'Observatoire",
     text: "Une série numérotée sur ce qui ne se voit pas sur un graphique : l'attente, le risque, la précision, la décision.",
+  },
+  {
+    num: "04",
+    img: imgFrequences,
+    alt: "Onde sonore en points lumineux",
+    title: "Frequences",
+    text: "Une série audio, à ma voix, sur ce qui se joue avant le clic : la peur, l'envie, le besoin de reprendre la main. Diffusée sur LinkedIn.",
   },
 ];
 
@@ -527,7 +535,7 @@ body{ background:#000; }
 .pdo .eyebrow{ font-size:13px; color:var(--faint); }
 .pdo h2{ font-size:clamp(30px,4vw,44px); line-height:1.1; font-weight:600; letter-spacing:-.02em; }
 .pdo .body{ font-size:17px; line-height:1.6; color:var(--muted); }
-.pdo .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.pdo .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
 .pdo .card{ border:1px solid var(--line); border-radius:18px; background:var(--card); padding:28px; display:flex; flex-direction:column; gap:14px; }
 .pdo .card-img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; mix-blend-mode:lighten; }
 .pdo .card h3{ font-size:22px; font-weight:600; }
