@@ -797,7 +797,7 @@ function mount(root=document.querySelector('.pdo')) {
    episode.className='board-card px-frequency';
    episode.innerHTML='<div class="px-air"><span class="px-name">'+glyph('wave')+'FREQUENCIES</span><span>Transmission 001</span></div>'+
      '<canvas width="640" height="180" aria-hidden="true"></canvas>'+
-     '<div class="px-episode"><strong>L’illusion de la maîtrise</strong><span class="muted">Série audio · À venir sur LinkedIn</span></div>';
+     '<div class="px-episode"><strong>L’illusion de la maîtrise</strong><span class="muted">Série audio · Nouvel épisode chaque mercredi</span></div>';
    cards.splice(2,0,episode);
    const answer=document.createElement('details');
    answer.className='faq-item px-freq-faq';
