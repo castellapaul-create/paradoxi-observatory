@@ -405,6 +405,7 @@ html:has(.px-gallery[open]){overflow:hidden}
 .pdo.px-on .px-track-art .frq-stage{position:absolute;left:68%;top:50%;width:clamp(230px,30%,380px);translate:-50% -50%;z-index:1}
 .pdo.px-on .px-track-art .frq-float{width:86%}
 .pdo.px-on .px-track-art .frq-floor{bottom:2%}
+.pdo.px-on .px-track-art .frq-stage.frq-3d{left:auto;right:4%;top:5%;translate:none;height:90%;width:auto;aspect-ratio:1/1;max-width:62%}
 .pdo.px-on .px-sonic-note small:before{display:inline-block;content:'';width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 9px #fff9;vertical-align:3px;margin-right:10px}
 .pdo.px-on .px-story .px-stage{isolation:isolate;overflow:hidden}
 .pdo.px-on .px-story .px-stage>img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;max-width:none;transform-origin:0 0;opacity:0}
@@ -432,6 +433,7 @@ html:has(.px-gallery[open]){overflow:hidden}
  .pdo.px-on .px-sonic-note{max-width:100%;padding:0 23px 30px;gap:14px}
  .pdo.px-on .px-track-art.px-has-jacket .px-sonic{height:clamp(300px,86vw,380px)}
  .pdo.px-on .px-track-art .frq-stage{left:50%;top:clamp(150px,43vw,190px);width:clamp(230px,72vw,320px)}
+ .pdo.px-on .px-track-art .frq-stage.frq-3d{left:50%;right:auto;top:0;translate:-50% 0;height:clamp(300px,86vw,380px);width:auto;max-width:100%}
  .pdo.px-on .px-story .px-sheet.band .wrap{align-items:flex-end;text-align:right}
  .pdo.px-on .px-story .px-sheet.band .code{flex-direction:row-reverse}
  .pdo.px-on .px-story .px-sheet.band .code:before{transform:rotate(180deg)}

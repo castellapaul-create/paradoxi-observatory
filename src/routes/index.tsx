@@ -77,7 +77,7 @@ const CARNETS = [
 
 // FREQUENCIES : une jacket par épisode, ajoutée chaque mercredi
 const FREQUENCES = [
-  { img: frq001, code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle.", alt: "Jacket de la transmission FREQUENCIES 001, sachet argenté gravé du symbole PARADOXI" },
+  { img: frq001, viewer: "/frequencies/001/viewer.html", code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle.", alt: "Jacket de la transmission FREQUENCIES 001, sachet argenté gravé du symbole PARADOXI" },
 ];
 
 const FAQ = [
@@ -357,17 +357,27 @@ function Frequences() {
           </div>
         </div>
         <div className="frq-feature reveal">
+          {latest.viewer ? (
+            <figure className="frq-stage frq-3d">
+              <iframe
+                src={latest.viewer}
+                loading="lazy"
+                title={`Pochette 3D de FREQUENCIES ${latest.code.slice(-3)}, ${latest.title}`}
+              />
+            </figure>
+          ) : (
           <figure className="frq-stage">
-            <div className="frq-float">
-              <div className="frq-turn" style={{ ["--jk" as string]: `url(${latest.img})` }}>
-                <img className="frq-face frq-front" src={latest.img} alt={latest.alt} />
-                <span className="frq-sheen" aria-hidden="true" />
-                <img className="frq-face frq-back" src={latest.img} alt="" aria-hidden="true" />
+              <div className="frq-float">
+                <div className="frq-turn" style={{ ["--jk" as string]: `url(${latest.img})` }}>
+                  <img className="frq-face frq-front" src={latest.img} alt={latest.alt} />
+                  <span className="frq-sheen" aria-hidden="true" />
+                  <img className="frq-face frq-back" src={latest.img} alt="" aria-hidden="true" />
+                </div>
+                <span className="frq-rim" aria-hidden="true" />
               </div>
-              <span className="frq-rim" aria-hidden="true" />
-            </div>
-            <span className="frq-floor" aria-hidden="true" />
-          </figure>
+              <span className="frq-floor" aria-hidden="true" />
+            </figure>
+          )}
           <div className="frq-info">
             <span className="code">Dernière transmission</span>
             <h3>{latest.title}</h3>
@@ -628,6 +638,7 @@ body{ background:#000; }
 .pdo .frq-rim{ position:absolute; left:50%; top:9%; height:82%; width:7px; margin-left:-3.5px; border-radius:4px; background:linear-gradient(90deg,#2a2a2a,#c8c8c8 50%,#2a2a2a); opacity:0; pointer-events:none; animation:frqRim 16s linear infinite; }
 .pdo .frq-sheen{ position:absolute; inset:0; pointer-events:none; transform:translateZ(7.5px); backface-visibility:hidden; -webkit-backface-visibility:hidden; -webkit-mask:var(--jk) center/100% 100% no-repeat; mask:var(--jk) center/100% 100% no-repeat; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%); background-size:300% 100%; mix-blend-mode:screen; animation:frqSheen 16s linear infinite; }
 .pdo .frq-floor{ position:absolute; left:50%; bottom:5%; width:54%; height:8%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent); filter:blur(8px); animation:frqFloor 7s ease-in-out infinite; }
+.pdo .frq-3d iframe{ display:block; width:100%; height:100%; border:0; background:#000; -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent); -webkit-mask-composite:source-in; mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent); mask-composite:intersect; }
 .pdo .frq-info{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
 .pdo .frq-info h3{ font-size:clamp(28px,3.2vw,44px); line-height:1.05; letter-spacing:-.02em; font-weight:500; margin:0; }
 .pdo .frq-info .code{ color:var(--muted); }
