@@ -360,9 +360,11 @@ function Frequences() {
           <figure className="frq-stage">
             <div className="frq-float">
               <div className="frq-turn" style={{ ["--jk" as string]: `url(${latest.img})` }}>
-                <img className="frq-jacket" src={latest.img} alt={latest.alt} loading="lazy" />
+                <img className="frq-face frq-front" src={latest.img} alt={latest.alt} />
                 <span className="frq-sheen" aria-hidden="true" />
+                <img className="frq-face frq-back" src={latest.img} alt="" aria-hidden="true" />
               </div>
+              <span className="frq-rim" aria-hidden="true" />
             </div>
             <span className="frq-floor" aria-hidden="true" />
           </figure>
@@ -618,21 +620,27 @@ body{ background:#000; }
 .pdo .jackets img{ aspect-ratio:1/1; object-fit:contain; padding:12%; background:#000; border:1px solid var(--line); }
 .pdo .frq-feature{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:56px; align-items:center; border:1px solid var(--line); border-radius:20px; background:#000; padding:clamp(20px,4vw,56px); overflow:hidden; }
 .pdo .frq-stage{ position:relative; margin:0; aspect-ratio:1/1; display:grid; place-items:center; perspective:1100px; }
-.pdo .frq-float{ width:74%; animation:frqFloat 7s ease-in-out infinite; will-change:transform; }
-.pdo .frq-turn{ position:relative; transform-style:preserve-3d; animation:frqTurn 14s ease-in-out infinite; will-change:transform; }
-.pdo .frq-jacket{ display:block; width:100%; height:auto; filter:drop-shadow(0 36px 46px rgba(0,0,0,.75)); }
-.pdo .frq-sheen{ position:absolute; inset:0; pointer-events:none; -webkit-mask:var(--jk) center/100% 100% no-repeat; mask:var(--jk) center/100% 100% no-repeat; background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.26) 50%,transparent 62%); background-size:260% 100%; mix-blend-mode:screen; animation:frqSheen 14s ease-in-out infinite; }
+.pdo .frq-float{ position:relative; width:74%; perspective:1100px; animation:frqFloat 7s ease-in-out infinite; will-change:transform; }
+.pdo .frq-turn{ position:relative; aspect-ratio:770/730; transform-style:preserve-3d; animation:frqSpin 16s linear infinite; will-change:transform; }
+.pdo .frq-face{ position:absolute; inset:0; width:100%; height:100%; display:block; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.pdo .frq-front{ transform:translateZ(7px); animation:frqLitFront 16s linear infinite; }
+.pdo .frq-back{ transform:rotateY(180deg) translateZ(7px); animation:frqLitBack 16s linear infinite; }
+.pdo .frq-rim{ position:absolute; left:50%; top:9%; height:82%; width:7px; margin-left:-3.5px; border-radius:4px; background:linear-gradient(90deg,#2a2a2a,#c8c8c8 50%,#2a2a2a); opacity:0; pointer-events:none; animation:frqRim 16s linear infinite; }
+.pdo .frq-sheen{ position:absolute; inset:0; pointer-events:none; transform:translateZ(7.5px); backface-visibility:hidden; -webkit-backface-visibility:hidden; -webkit-mask:var(--jk) center/100% 100% no-repeat; mask:var(--jk) center/100% 100% no-repeat; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%); background-size:300% 100%; mix-blend-mode:screen; animation:frqSheen 16s linear infinite; }
 .pdo .frq-floor{ position:absolute; left:50%; bottom:5%; width:54%; height:8%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent); filter:blur(8px); animation:frqFloor 7s ease-in-out infinite; }
 .pdo .frq-info{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
 .pdo .frq-info h3{ font-size:clamp(28px,3.2vw,44px); line-height:1.05; letter-spacing:-.02em; font-weight:500; margin:0; }
 .pdo .frq-info .code{ color:var(--muted); }
 .pdo .frq-info .btn-ghost{ margin-top:10px; }
 @keyframes frqFloat{ 0%,100%{ transform:translateY(8px); } 50%{ transform:translateY(-18px); } }
-@keyframes frqTurn{ 0%,100%{ transform:rotateY(-24deg) rotateX(7deg) rotateZ(-1.5deg); } 50%{ transform:rotateY(24deg) rotateX(4deg) rotateZ(1.5deg); } }
-@keyframes frqSheen{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
+@keyframes frqSpin{ from{ transform:rotateX(6deg) rotateY(0deg); } to{ transform:rotateX(6deg) rotateY(360deg); } }
+@keyframes frqLitFront{ 0%,100%{ filter:brightness(1.06); } 12%{ filter:brightness(.9); } 25%{ filter:brightness(.5); } 75%{ filter:brightness(.5); } 88%{ filter:brightness(.9); } }
+@keyframes frqLitBack{ 0%,100%{ filter:brightness(.5); } 25%{ filter:brightness(.5); } 38%{ filter:brightness(.9); } 50%{ filter:brightness(1.06); } 62%{ filter:brightness(.9); } 75%{ filter:brightness(.5); } }
+@keyframes frqSheen{ 0%{ background-position:30% 0; } 12%{ background-position:0% 0; } 88%{ background-position:100% 0; } 100%{ background-position:70% 0; } }
+@keyframes frqRim{ 0%,22.5%,27.5%,72.5%,77.5%,100%{ opacity:0; } 25%,75%{ opacity:1; } }
 @keyframes frqFloor{ 0%,100%{ transform:translateX(-50%) scale(1); opacity:.95; } 50%{ transform:translateX(-50%) scale(.8); opacity:.5; } }
 @media (max-width:820px){ .pdo .frq-feature{ grid-template-columns:1fr; gap:24px; } .pdo .frq-float{ width:80%; } }
-@media (prefers-reduced-motion:reduce){ .pdo :is(.frq-float,.frq-turn,.frq-sheen,.frq-floor){ animation:none; } }
+@media (prefers-reduced-motion:reduce){ .pdo :is(.frq-float,.frq-turn,.frq-sheen,.frq-floor,.frq-front,.frq-back,.frq-rim){ animation:none; } }
 
 .pdo .rejoindre{ position:relative; overflow:hidden; padding:120px 0 0; min-height:980px; }
 .pdo .rejoindre-img{ position:absolute; left:50%; top:300px; transform:translateX(-50%); width:min(760px,100%); height:auto; opacity:.55; mix-blend-mode:lighten; pointer-events:none; }
