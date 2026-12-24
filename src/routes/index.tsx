@@ -77,7 +77,7 @@ const CARNETS = [
 
 // FREQUENCIES : une jacket par épisode, ajoutée chaque mercredi
 const FREQUENCES = [
-  { img: frq001, viewer: "/frequencies/001/viewer.html", code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle.", alt: "Jacket de la transmission FREQUENCIES 001, sachet argenté gravé du symbole PARADOXI" },
+  { img: frq001, viewer: "/frequencies/001/viewer.html", link: "https://www.linkedin.com/feed/update/urn:li:activity:7541481408972607488/", code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle.", alt: "Jacket de la transmission FREQUENCIES 001, sachet argenté gravé du symbole PARADOXI" },
 ];
 
 const FAQ = [
@@ -347,7 +347,7 @@ function Carnets() {
 function Frequences() {
   const [latest, ...past] = FREQUENCES;
   return (
-    <section id="frequences" className="section bordered" data-num={latest.code.slice(-3)} data-title={latest.title} data-desc={latest.desc}>
+    <section id="frequences" className="section bordered" data-num={latest.code.slice(-3)} data-title={latest.title} data-desc={latest.desc} data-link={latest.link ?? LINKEDIN}>
       <div className="wrap stack-40">
         <div className="head-row">
           <div className="head">
@@ -382,7 +382,7 @@ function Frequences() {
             <span className="code">Dernière transmission</span>
             <h3>{latest.title}</h3>
             <span className="code">{latest.code} · {latest.duree} · {latest.date}</span>
-            <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Écouter sur LinkedIn ↗︎</a>
+            <a className="btn-ghost" href={latest.link ?? LINKEDIN} target="_blank" rel="noopener noreferrer">Écouter sur LinkedIn ↗︎</a>
           </div>
         </div>
         {past.length > 0 && (

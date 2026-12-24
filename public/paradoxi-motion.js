@@ -405,6 +405,7 @@ html:has(.px-gallery[open]){overflow:hidden}
 .pdo.px-on .px-track-art .frq-stage{position:absolute;left:68%;top:50%;width:clamp(230px,30%,380px);translate:-50% -50%;z-index:1}
 .pdo.px-on .px-track-art .frq-float{width:86%}
 .pdo.px-on .px-track-art .frq-floor{bottom:2%}
+.pdo.px-on .px-sonic-note .px-frq-cta{justify-self:start;position:relative;z-index:2;margin-top:4px}
 .pdo.px-on .px-track-art .frq-stage.frq-3d{left:auto;right:4%;top:5%;translate:none;height:90%;width:auto;aspect-ratio:1/1;max-width:62%}
 .pdo.px-on .px-sonic-note small:before{display:inline-block;content:'';width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 9px #fff9;vertical-align:3px;margin-right:10px}
 .pdo.px-on .px-story .px-stage{isolation:isolate;overflow:hidden}
@@ -977,6 +978,7 @@ function mount(root=document.querySelector('.pdo')) {
     <h3>L’illusion de la maîtrise</h3>
     <p>Après une perte, pourquoi vouloir reprendre position tout de suite&nbsp;? Dans cette première transmission, je parle du besoin de reprendre le contrôle.</p>
     <small>Série audio · Nouvel épisode chaque mercredi</small>
+    <a class="btn-ghost px-frq-cta" href="https://www.linkedin.com/in/paul-c-977b70153/" target="_blank" rel="noopener noreferrer">Écouter sur LinkedIn ↗︎</a>
    </div>
   </article>
  </div>`;
@@ -989,6 +991,7 @@ function mount(root=document.querySelector('.pdo')) {
    if(d.num)note.querySelector('.code').textContent='Transmission '+d.num;
    if(d.title)note.querySelector('h3').textContent=d.title;
    if(d.desc)note.querySelector('p').textContent=d.desc;
+   if(d.link&&/^https:\/\/www\.linkedin\.com\//.test(d.link))note.querySelector('.px-frq-cta').href=d.link;
    if(freqStage){freqArt.append(freqStage);freqArt.classList.add('px-has-jacket')}
    if(freqPast)freqArt.after(freqPast);
    freqSrc.hidden=true;
