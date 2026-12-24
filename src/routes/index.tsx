@@ -22,6 +22,7 @@ import carnet003 from "@/assets/site/carnet-003.jpg";
 import carnet004 from "@/assets/site/carnet-004.jpg";
 import carnet005 from "@/assets/site/carnet-005.jpg";
 import carnet006 from "@/assets/site/carnet-006.jpg";
+import frq001 from "@/assets/site/frq-001.webp";
 
 const LINKEDIN = "https://www.linkedin.com/in/paul-c-977b70153/";
 const INSTAGRAM = "https://www.instagram.com/paradoxi.observatory/";
@@ -72,6 +73,11 @@ const CARNETS = [
   { img: carnet004, label: "004 · LE RISQUE", alt: "Carnet 004, mains posant un poids sur une balance" },
   { img: carnet005, label: "005 · LA PRÉCISION", alt: "Carnet 005, mains d'horloger sur un mouvement de montre" },
   { img: carnet006, label: "006 · LA CARTE", alt: "Carnet 006, carte céleste et boussole" },
+];
+
+// FREQUENCIES : une jacket par épisode, ajoutée chaque mercredi
+const FREQUENCES = [
+  { img: frq001, code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle.", alt: "Jacket de la transmission FREQUENCIES 001, sachet argenté gravé du symbole PARADOXI" },
 ];
 
 const FAQ = [
@@ -160,6 +166,7 @@ function Index() {
       <Band img={imgAnneaux} label="CARNET 001 · L'OBSERVATION" quote="Rester à l'écart, c'est déjà prendre position." />
       <Principes />
       <Carnets />
+      <Frequences />
       <Rejoindre />
       <Band img={imgAtlas} label="PRINCIPE · TRANSPARENCE" quote="Un résultat sans ses pertes ne dit rien." />
       <Fondateur />
@@ -332,6 +339,50 @@ function Carnets() {
             </figure>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Frequences() {
+  const [latest, ...past] = FREQUENCES;
+  return (
+    <section id="frequences" className="section bordered" data-num={latest.code.slice(-3)} data-title={latest.title} data-desc={latest.desc}>
+      <div className="wrap stack-40">
+        <div className="head-row">
+          <div className="head">
+            <span className="eyebrow reveal">Frequences</span>
+            <h2 className="reveal">Ce qui se joue avant le clic.</h2>
+            <p className="body reveal">Une transmission audio par semaine, à ma voix. Nouvel épisode chaque mercredi sur LinkedIn.</p>
+          </div>
+        </div>
+        <div className="frq-feature reveal">
+          <figure className="frq-stage">
+            <div className="frq-float">
+              <div className="frq-turn" style={{ ["--jk" as string]: `url(${latest.img})` }}>
+                <img className="frq-jacket" src={latest.img} alt={latest.alt} loading="lazy" />
+                <span className="frq-sheen" aria-hidden="true" />
+              </div>
+            </div>
+            <span className="frq-floor" aria-hidden="true" />
+          </figure>
+          <div className="frq-info">
+            <span className="code">Dernière transmission</span>
+            <h3>{latest.title}</h3>
+            <span className="code">{latest.code} · {latest.duree} · {latest.date}</span>
+            <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Écouter sur LinkedIn ↗︎</a>
+          </div>
+        </div>
+        {past.length > 0 && (
+          <div className="carnets jackets">
+            {past.map((f) => (
+              <figure key={f.code} className="reveal">
+                <img src={f.img} alt={f.alt} loading="lazy" />
+                <figcaption className="code">{f.code} · {f.title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -563,6 +614,25 @@ body{ background:#000; }
 .pdo .carnets figure{ margin:0; display:flex; flex-direction:column; gap:10px; }
 .pdo .carnets img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:14px; }
 .pdo .carnets figcaption{ font-size:12px; color:var(--muted); }
+.pdo .jackets{ grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+.pdo .jackets img{ aspect-ratio:1/1; object-fit:contain; padding:12%; background:#000; border:1px solid var(--line); }
+.pdo .frq-feature{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:56px; align-items:center; border:1px solid var(--line); border-radius:20px; background:#000; padding:clamp(20px,4vw,56px); overflow:hidden; }
+.pdo .frq-stage{ position:relative; margin:0; aspect-ratio:1/1; display:grid; place-items:center; perspective:1100px; }
+.pdo .frq-float{ width:74%; animation:frqFloat 7s ease-in-out infinite; will-change:transform; }
+.pdo .frq-turn{ position:relative; transform-style:preserve-3d; animation:frqTurn 14s ease-in-out infinite; will-change:transform; }
+.pdo .frq-jacket{ display:block; width:100%; height:auto; filter:drop-shadow(0 36px 46px rgba(0,0,0,.75)); }
+.pdo .frq-sheen{ position:absolute; inset:0; pointer-events:none; -webkit-mask:var(--jk) center/100% 100% no-repeat; mask:var(--jk) center/100% 100% no-repeat; background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.26) 50%,transparent 62%); background-size:260% 100%; mix-blend-mode:screen; animation:frqSheen 14s ease-in-out infinite; }
+.pdo .frq-floor{ position:absolute; left:50%; bottom:5%; width:54%; height:8%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent); filter:blur(8px); animation:frqFloor 7s ease-in-out infinite; }
+.pdo .frq-info{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+.pdo .frq-info h3{ font-size:clamp(28px,3.2vw,44px); line-height:1.05; letter-spacing:-.02em; font-weight:500; margin:0; }
+.pdo .frq-info .code{ color:var(--muted); }
+.pdo .frq-info .btn-ghost{ margin-top:10px; }
+@keyframes frqFloat{ 0%,100%{ transform:translateY(8px); } 50%{ transform:translateY(-18px); } }
+@keyframes frqTurn{ 0%,100%{ transform:rotateY(-24deg) rotateX(7deg) rotateZ(-1.5deg); } 50%{ transform:rotateY(24deg) rotateX(4deg) rotateZ(1.5deg); } }
+@keyframes frqSheen{ 0%,100%{ background-position:100% 0; } 50%{ background-position:0 0; } }
+@keyframes frqFloor{ 0%,100%{ transform:translateX(-50%) scale(1); opacity:.95; } 50%{ transform:translateX(-50%) scale(.8); opacity:.5; } }
+@media (max-width:820px){ .pdo .frq-feature{ grid-template-columns:1fr; gap:24px; } .pdo .frq-float{ width:80%; } }
+@media (prefers-reduced-motion:reduce){ .pdo :is(.frq-float,.frq-turn,.frq-sheen,.frq-floor){ animation:none; } }
 
 .pdo .rejoindre{ position:relative; overflow:hidden; padding:120px 0 0; min-height:980px; }
 .pdo .rejoindre-img{ position:absolute; left:50%; top:300px; transform:translateX(-50%); width:min(760px,100%); height:auto; opacity:.55; mix-blend-mode:lighten; pointer-events:none; }
