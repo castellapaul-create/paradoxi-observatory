@@ -401,12 +401,7 @@ html:has(.px-gallery[open]){overflow:hidden}
 .pdo.px-on .px-sonic-note h3{font-size:clamp(28px,3vw,48px);font-weight:500;line-height:1.04;letter-spacing:-.036em;text-wrap:balance}
 .pdo.px-on .px-sonic-note p{font-size:clamp(16px,1.3vw,19px);color:#b4b4b6;line-height:1.52;max-width:35ch;text-wrap:pretty}
 .pdo.px-on .px-sonic-note small{color:#ddd;font-size:13px;letter-spacing:.01em}
-.pdo.px-on #frequencies .px-track-art.px-has-jacket{min-height:clamp(380px,36vw,520px)}
-.pdo.px-on .px-track-art .frq-stage{position:absolute;left:68%;top:50%;width:clamp(230px,30%,380px);translate:-50% -50%;z-index:1}
-.pdo.px-on .px-track-art .frq-float{width:86%}
-.pdo.px-on .px-track-art .frq-floor{bottom:2%}
 .pdo.px-on .px-sonic-note .px-frq-cta{justify-self:start;position:relative;z-index:2;margin-top:4px}
-.pdo.px-on .px-track-art .frq-stage.frq-3d{left:auto;right:4%;top:5%;translate:none;height:90%;width:auto;aspect-ratio:1/1;max-width:62%}
 .pdo.px-on .px-sonic-note small:before{display:inline-block;content:'';width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 9px #fff9;vertical-align:3px;margin-right:10px}
 .pdo.px-on .px-story .px-stage{isolation:isolate;overflow:hidden}
 .pdo.px-on .px-story .px-stage>img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;max-width:none;transform-origin:0 0;opacity:0}
@@ -432,9 +427,6 @@ html:has(.px-gallery[open]){overflow:hidden}
  .pdo.px-on #frequencies .px-track-art{display:flex;flex-direction:column}
  .pdo.px-on .px-track-art .px-sonic{position:relative;inset:auto;width:100%;height:clamp(178px,54vw,264px);mask-image:linear-gradient(#000 84%,transparent)}
  .pdo.px-on .px-sonic-note{max-width:100%;padding:0 23px 30px;gap:14px}
- .pdo.px-on .px-track-art.px-has-jacket .px-sonic{height:clamp(300px,86vw,380px)}
- .pdo.px-on .px-track-art .frq-stage{left:50%;top:clamp(150px,43vw,190px);width:clamp(230px,72vw,320px)}
- .pdo.px-on .px-track-art .frq-stage.frq-3d{left:50%;right:auto;top:0;translate:-50% 0;height:clamp(300px,86vw,380px);width:auto;max-width:100%}
  .pdo.px-on .px-story .px-sheet.band .wrap{align-items:flex-end;text-align:right}
  .pdo.px-on .px-story .px-sheet.band .code{flex-direction:row-reverse}
  .pdo.px-on .px-story .px-sheet.band .code:before{transform:rotate(180deg)}
@@ -983,17 +975,14 @@ function mount(root=document.querySelector('.pdo')) {
   </article>
  </div>`;
  $('#carnets').after(frequencies);
- // Jacket et archives : données tenues dans la section React #frequences, déplacées ici.
- const freqSrc=$('#frequences'),freqArt=frequencies.querySelector('.px-track-art');
- const freqStage=freqSrc?.querySelector('.frq-stage'),freqPast=freqSrc?.querySelector('.jackets'),freqHome=freqStage?.parentElement;
+ // Texte et lien du dernier épisode : données tenues dans la section React #frequences.
+ const freqSrc=$('#frequences');
  if(freqSrc){
    const d=freqSrc.dataset,note=frequencies.querySelector('.px-sonic-note');
    if(d.num)note.querySelector('.code').textContent='Transmission '+d.num;
    if(d.title)note.querySelector('h3').textContent=d.title;
    if(d.desc)note.querySelector('p').textContent=d.desc;
    if(d.link&&/^https:\/\/www\.linkedin\.com\//.test(d.link))note.querySelector('.px-frq-cta').href=d.link;
-   if(freqStage){freqArt.append(freqStage);freqArt.classList.add('px-has-jacket')}
-   if(freqPast)freqArt.after(freqPast);
    freqSrc.hidden=true;
  }
  const freqLink=document.createElement('a');freqLink.href='#frequencies';freqLink.textContent='Frequencies';
@@ -1455,7 +1444,7 @@ function mount(root=document.querySelector('.pdo')) {
    cancelAnimationFrame(film);watcher.disconnect();sizing.disconnect();
    panels.forEach(p=>p.box.remove());faqBox.remove();
    for(const el of linesOfStory){el.style.removeProperty('opacity');el.style.removeProperty('transform')}
-   if(freqStage&&freqHome)freqHome.prepend(freqStage);if(freqPast&&freqSrc)freqSrc.querySelector('.wrap').append(freqPast);if(freqSrc)freqSrc.hidden=false;
+   if(freqSrc)freqSrc.hidden=false;
  frequencies.remove();freqFoot.remove();freqLink.remove();
    chapters.forEach(el=>{el.classList.remove('px-sheet');story.before(el)});story.remove();
    away.classList.remove('px-space');end.classList.remove('px-space');

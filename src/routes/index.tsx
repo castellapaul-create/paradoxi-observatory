@@ -22,7 +22,6 @@ import carnet003 from "@/assets/site/carnet-003.jpg";
 import carnet004 from "@/assets/site/carnet-004.jpg";
 import carnet005 from "@/assets/site/carnet-005.jpg";
 import carnet006 from "@/assets/site/carnet-006.jpg";
-import frq001 from "@/assets/site/frq-001.webp";
 
 const LINKEDIN = "https://www.linkedin.com/in/paul-c-977b70153/";
 const INSTAGRAM = "https://www.instagram.com/paradoxi.observatory/";
@@ -75,9 +74,9 @@ const CARNETS = [
   { img: carnet006, label: "006 · LA CARTE", alt: "Carnet 006, carte céleste et boussole" },
 ];
 
-// FREQUENCIES : une jacket par épisode, ajoutée chaque mercredi
+// FREQUENCIES : dernier épisode (texte de la carte et lien du post LinkedIn)
 const FREQUENCES = [
-  { img: frq001, viewer: "/frequencies/001/viewer.html", link: "https://www.linkedin.com/feed/update/urn:li:activity:7541481408972607488/", code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle.", alt: "Jacket de la transmission FREQUENCIES 001, sachet argenté gravé du symbole PARADOXI" },
+  { link: "https://www.linkedin.com/feed/update/urn:li:activity:7541481408972607488/", code: "PO_FRQ-001", title: "L'illusion de la maîtrise", date: "23.12.2026", duree: "2 MIN 59", desc: "Après une perte, pourquoi vouloir reprendre position tout de suite ? Dans cette première transmission, je parle du besoin de reprendre le contrôle." },
 ];
 
 const FAQ = [
@@ -345,7 +344,7 @@ function Carnets() {
 }
 
 function Frequences() {
-  const [latest, ...past] = FREQUENCES;
+  const [latest] = FREQUENCES;
   return (
     <section id="frequences" className="section bordered" data-num={latest.code.slice(-3)} data-title={latest.title} data-desc={latest.desc} data-link={latest.link ?? LINKEDIN}>
       <div className="wrap stack-40">
@@ -357,27 +356,6 @@ function Frequences() {
           </div>
         </div>
         <div className="frq-feature reveal">
-          {latest.viewer ? (
-            <figure className="frq-stage frq-3d">
-              <iframe
-                src={latest.viewer}
-                loading="lazy"
-                title={`Pochette 3D de FREQUENCIES ${latest.code.slice(-3)}, ${latest.title}`}
-              />
-            </figure>
-          ) : (
-          <figure className="frq-stage">
-              <div className="frq-float">
-                <div className="frq-turn" style={{ ["--jk" as string]: `url(${latest.img})` }}>
-                  <img className="frq-face frq-front" src={latest.img} alt={latest.alt} />
-                  <span className="frq-sheen" aria-hidden="true" />
-                  <img className="frq-face frq-back" src={latest.img} alt="" aria-hidden="true" />
-                </div>
-                <span className="frq-rim" aria-hidden="true" />
-              </div>
-              <span className="frq-floor" aria-hidden="true" />
-            </figure>
-          )}
           <div className="frq-info">
             <span className="code">Dernière transmission</span>
             <h3>{latest.title}</h3>
@@ -385,16 +363,6 @@ function Frequences() {
             <a className="btn-ghost" href={latest.link ?? LINKEDIN} target="_blank" rel="noopener noreferrer">Écouter sur LinkedIn ↗︎</a>
           </div>
         </div>
-        {past.length > 0 && (
-          <div className="carnets jackets">
-            {past.map((f) => (
-              <figure key={f.code} className="reveal">
-                <img src={f.img} alt={f.alt} loading="lazy" />
-                <figcaption className="code">{f.code} · {f.title}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
@@ -626,32 +594,12 @@ body{ background:#000; }
 .pdo .carnets figure{ margin:0; display:flex; flex-direction:column; gap:10px; }
 .pdo .carnets img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:14px; }
 .pdo .carnets figcaption{ font-size:12px; color:var(--muted); }
-.pdo .jackets{ grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
-.pdo .jackets img{ aspect-ratio:1/1; object-fit:contain; padding:12%; background:#000; border:1px solid var(--line); }
-.pdo .frq-feature{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:56px; align-items:center; border:1px solid var(--line); border-radius:20px; background:#000; padding:clamp(20px,4vw,56px); overflow:hidden; }
-.pdo .frq-stage{ position:relative; margin:0; aspect-ratio:1/1; display:grid; place-items:center; perspective:1100px; }
-.pdo .frq-float{ position:relative; width:74%; perspective:1100px; animation:frqFloat 7s ease-in-out infinite; will-change:transform; }
-.pdo .frq-turn{ position:relative; aspect-ratio:770/730; transform-style:preserve-3d; animation:frqSpin 16s linear infinite; will-change:transform; }
-.pdo .frq-face{ position:absolute; inset:0; width:100%; height:100%; display:block; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
-.pdo .frq-front{ transform:translateZ(7px); animation:frqLitFront 16s linear infinite; }
-.pdo .frq-back{ transform:rotateY(180deg) translateZ(7px); animation:frqLitBack 16s linear infinite; }
-.pdo .frq-rim{ position:absolute; left:50%; top:9%; height:82%; width:7px; margin-left:-3.5px; border-radius:4px; background:linear-gradient(90deg,#2a2a2a,#c8c8c8 50%,#2a2a2a); opacity:0; pointer-events:none; animation:frqRim 16s linear infinite; }
-.pdo .frq-sheen{ position:absolute; inset:0; pointer-events:none; transform:translateZ(7.5px); backface-visibility:hidden; -webkit-backface-visibility:hidden; -webkit-mask:var(--jk) center/100% 100% no-repeat; mask:var(--jk) center/100% 100% no-repeat; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%); background-size:300% 100%; mix-blend-mode:screen; animation:frqSheen 16s linear infinite; }
-.pdo .frq-floor{ position:absolute; left:50%; bottom:5%; width:54%; height:8%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent); filter:blur(8px); animation:frqFloor 7s ease-in-out infinite; }
-.pdo .frq-3d iframe{ display:block; width:100%; height:100%; border:0; background:#000; -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent); -webkit-mask-composite:source-in; mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(0deg,transparent,#000 8%,#000 92%,transparent); mask-composite:intersect; }
+.pdo .frq-feature{ display:grid; grid-template-columns:1fr; gap:56px; align-items:center; border:1px solid var(--line); border-radius:20px; background:#000; padding:clamp(20px,4vw,56px); overflow:hidden; }
 .pdo .frq-info{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
 .pdo .frq-info h3{ font-size:clamp(28px,3.2vw,44px); line-height:1.05; letter-spacing:-.02em; font-weight:500; margin:0; }
 .pdo .frq-info .code{ color:var(--muted); }
 .pdo .frq-info .btn-ghost{ margin-top:10px; }
-@keyframes frqFloat{ 0%,100%{ transform:translateY(8px); } 50%{ transform:translateY(-18px); } }
-@keyframes frqSpin{ from{ transform:rotateX(6deg) rotateY(0deg); } to{ transform:rotateX(6deg) rotateY(360deg); } }
-@keyframes frqLitFront{ 0%,100%{ filter:brightness(1.06); } 12%{ filter:brightness(.9); } 25%{ filter:brightness(.5); } 75%{ filter:brightness(.5); } 88%{ filter:brightness(.9); } }
-@keyframes frqLitBack{ 0%,100%{ filter:brightness(.5); } 25%{ filter:brightness(.5); } 38%{ filter:brightness(.9); } 50%{ filter:brightness(1.06); } 62%{ filter:brightness(.9); } 75%{ filter:brightness(.5); } }
-@keyframes frqSheen{ 0%{ background-position:30% 0; } 12%{ background-position:0% 0; } 88%{ background-position:100% 0; } 100%{ background-position:70% 0; } }
-@keyframes frqRim{ 0%,22.5%,27.5%,72.5%,77.5%,100%{ opacity:0; } 25%,75%{ opacity:1; } }
-@keyframes frqFloor{ 0%,100%{ transform:translateX(-50%) scale(1); opacity:.95; } 50%{ transform:translateX(-50%) scale(.8); opacity:.5; } }
-@media (max-width:820px){ .pdo .frq-feature{ grid-template-columns:1fr; gap:24px; } .pdo .frq-float{ width:80%; } }
-@media (prefers-reduced-motion:reduce){ .pdo :is(.frq-float,.frq-turn,.frq-sheen,.frq-floor,.frq-front,.frq-back,.frq-rim){ animation:none; } }
+@media (max-width:820px){ .pdo .frq-feature{ grid-template-columns:1fr; gap:24px; } }
 
 .pdo .rejoindre{ position:relative; overflow:hidden; padding:120px 0 0; min-height:980px; }
 .pdo .rejoindre-img{ position:absolute; left:50%; top:300px; transform:translateX(-50%); width:min(760px,100%); height:auto; opacity:.55; mix-blend-mode:lighten; pointer-events:none; }
