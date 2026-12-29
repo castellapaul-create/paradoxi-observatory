@@ -218,16 +218,18 @@ function Hero() {
         <div className="board in d5">
           <div className="board-card">
             <span className="k">Dernier recap</span>
-            <span className="code">PO_SW-01 · GBPCAD</span>
-            <span className="big">+2,73 %</span>
-            <span className="muted">Long · tenu 29 h · 1 % risqué</span>
+            <span className="code">PO_SW-02 · NZDJPY</span>
+            <span className="big">+2,93 %</span>
+            <span className="muted">Long · tenu 10 j 17 h · 1 % risqué</span>
           </div>
           <div className="board-card">
             <span className="k">Positions publiées · décembre</span>
             <div className="row"><span>GBPCAD</span><span>+2,73 %</span></div>
             <div className="row"><span>EURCHF</span><span className="muted">−0,06 %</span></div>
-            <div className="row"><span>CADJPY</span><span className="faint">ouverte</span></div>
+            <div className="row"><span>CADJPY</span><span>+0,23 %</span></div>
+            <div className="row"><span>NZDJPY</span><span>+2,93 %</span></div>
             <div className="row"><span>AUDNZD</span><span className="faint">ouverte</span></div>
+            <div className="row"><span>GBPJPY</span><span className="faint">ouverte</span></div>
           </div>
           <div className="board-card photo">
             <img src={carnet001} alt="Carnet de l'Observatoire 001, mains réglant une lunette ancienne" />
